@@ -1,5 +1,5 @@
 import 'package:antd_flutter_example/demo_block.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 
 class AvatarPage  extends StatefulWidget{
@@ -24,14 +24,14 @@ class _AvatarPageState extends State<AvatarPage>{
               spacing: 10,
               children: [
                 AntSpace(children: [
-                  AntAvatar(shape: AntAvatarShape.circle,diameter: 64,icon: Icon(Icons.person),),
-                  AntAvatar(shape: AntAvatarShape.circle,diameter: 40,icon: Icon(Icons.person),),
-                  AntAvatar(shape: AntAvatarShape.circle,diameter: 32,icon: Icon(Icons.person),),
+                  AntAvatar(shape: AntAvatarShape.circle,diameter: 64,icon: Icon(AntIcons.userOutline),),
+                  AntAvatar(shape: AntAvatarShape.circle,diameter: 40,icon: Icon(AntIcons.userOutline),),
+                  AntAvatar(shape: AntAvatarShape.circle,diameter: 32,icon: Icon(AntIcons.userOutline),),
                 ],),
                 AntSpace(children: [
-                  AntAvatar(shape: AntAvatarShape.square,diameter: 64,icon: Icon(Icons.person),),
-                  AntAvatar(shape: AntAvatarShape.square,diameter: 40,icon: Icon(Icons.person),),
-                  AntAvatar(shape: AntAvatarShape.square,diameter: 32,icon: Icon(Icons.person),),
+                  AntAvatar(shape: AntAvatarShape.square,diameter: 64,icon: Icon(AntIcons.userOutline),),
+                  AntAvatar(shape: AntAvatarShape.square,diameter: 40,icon: Icon(AntIcons.userOutline),),
+                  AntAvatar(shape: AntAvatarShape.square,diameter: 32,icon: Icon(AntIcons.userOutline),),
                 ],)
               ],
             ),)

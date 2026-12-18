@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 
 import '../../../trionesdev_antd_mobile.dart';
 import '../picker/picker_view_multi_columns.dart';
+import '../base/palette.dart';
 
 class AntCalendarDatetimePickerView extends StatefulWidget {
   const AntCalendarDatetimePickerView({super.key, this.value, this.onOk});
@@ -174,14 +175,14 @@ class _LabelState extends State<_Label> {
             height: double.infinity,
             alignment: Alignment.center,
             decoration:
-                widget.index == 0 ? BoxDecoration(color: Colors.grey) : null,
+                widget.index == 0 ? BoxDecoration(color: AntPalette.grey) : null,
             padding: EdgeInsets.symmetric(horizontal: 12),
             child: Text(
               _selectedDateTime != null
                   ? DateFormat("yyyy-MM-dd").format(_selectedDateTime!)
                   : '请选择日期',
               style: TextStyle(
-                  color: widget.index == 0 ? Colors.white : Colors.black),
+                  color: widget.index == 0 ? AntPalette.white : AntPalette.black),
             ),
           ),
         ),
@@ -195,12 +196,12 @@ class _LabelState extends State<_Label> {
             height: double.infinity,
             alignment: Alignment.center,
             decoration:
-                widget.index == 1 ? BoxDecoration(color: Colors.grey) : null,
+                widget.index == 1 ? BoxDecoration(color: AntPalette.grey) : null,
             padding: EdgeInsets.symmetric(horizontal: 12),
             child: Text(
               DateFormat("HH:mm").format(_selectedDateTime),
               style: TextStyle(
-                  color: widget.index == 1 ? Colors.white : Colors.black),
+                  color: widget.index == 1 ? AntPalette.white : AntPalette.black),
             ),
           ),
         )

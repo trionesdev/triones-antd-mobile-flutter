@@ -1,7 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:trionesdev_antd_mobile/src/components/constants.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
+import '../base/text_field.dart';
+import '../base/widget_states.dart';
 
 enum AntInputType { text, password, number }
 
@@ -143,7 +145,7 @@ class AntInput extends StatefulWidget {
   State<StatefulWidget> createState() => _InputState();
 }
 
-class _InputState extends State<AntInput> with MaterialStateMixin {
+class _InputState extends State<AntInput> with AntWidgetStateMixin {
   final TextEditingController _controller = TextEditingController();
   final FocusNode _focusNode = FocusNode();
 
@@ -184,81 +186,44 @@ class _InputState extends State<AntInput> with MaterialStateMixin {
     }
   }
 
-  InputBorder _border(AntThemeData theme) {
-    final BorderSide borderSide =
-        widget.border ?? BorderSide(color: theme.colorBorder);
-    final BorderRadius borderRadius =
+  BoxDecoration _fieldDecoration(AntThemeData theme) {
+    final BorderSide side = _focusNode.hasFocus
+        ? widget.focusedBorder ?? BorderSide(color: theme.colorPrimary)
+        : widget.border ?? BorderSide(color: theme.colorBorder);
+    final BorderRadius radius =
         widget.borderRadius ?? BorderRadius.circular(theme.borderRadius);
-    final double gapPadding = widget.gapPadding ?? 4;
     switch (widget.variant) {
       case AntInputVariant.outlined:
-        return OutlineInputBorder(
-          borderSide: borderSide,
-          borderRadius: borderRadius,
-          gapPadding: gapPadding,
+        return BoxDecoration(
+          border: Border.fromBorderSide(side),
+          borderRadius: radius,
         );
       case AntInputVariant.filled:
-        return OutlineInputBorder(
-          borderSide: BorderSide.none,
-          borderRadius: borderRadius,
-          gapPadding: gapPadding,
+        return BoxDecoration(
+          color: theme.colorFillTertiary,
+          borderRadius: radius,
         );
       case AntInputVariant.underlined:
-        return UnderlineInputBorder(borderSide: borderSide);
+        return BoxDecoration(border: Border(bottom: side));
       case AntInputVariant.borderless:
       case null:
-        return OutlineInputBorder(
-          borderSide: BorderSide.none,
-          gapPadding: gapPadding,
-        );
+        return const BoxDecoration();
     }
   }
 
-  InputBorder _focusedBorder(AntThemeData theme) {
-    final BorderRadius borderRadius =
-        widget.borderRadius ?? BorderRadius.circular(theme.borderRadius);
-    final BorderSide focusedBorderSide =
-        widget.focusedBorder ?? BorderSide(color: theme.colorPrimary);
-    final double gapPadding = widget.gapPadding ?? 4;
-    switch (widget.variant) {
-      case AntInputVariant.outlined:
-        return OutlineInputBorder(
-          borderSide: focusedBorderSide,
-          borderRadius: borderRadius,
-          gapPadding: gapPadding,
-        );
-      case AntInputVariant.filled:
-        return OutlineInputBorder(
-          borderSide: BorderSide.none,
-          borderRadius: borderRadius,
-          gapPadding: gapPadding,
-        );
-      case AntInputVariant.underlined:
-        return UnderlineInputBorder(borderSide: focusedBorderSide);
-      case AntInputVariant.borderless:
-      case null:
-        return OutlineInputBorder(
-          borderSide: BorderSide.none,
-          gapPadding: gapPadding,
-        );
-    }
-  }
-
-  EdgeInsetsGeometry _contentPadding(Style? resolved) {
-    final double minVertical = (_height <= 13) ? 0 : (_height - 13) / 2;
+  EdgeInsets _contentPadding(Style? resolved) {
     final EdgeInsetsGeometry? padding =
         widget.padding ?? resolved?.computedPadding;
-
-    if (padding != null) {
-      final EdgeInsets edgeInsets = padding.resolve(Directionality.of(context));
-      return EdgeInsets.fromLTRB(
-        edgeInsets.left,
-        edgeInsets.top < minVertical ? minVertical : edgeInsets.top,
-        edgeInsets.right,
-        edgeInsets.bottom < minVertical ? minVertical : edgeInsets.bottom,
-      );
-    }
-    return EdgeInsets.symmetric(vertical: minVertical);
+    // 除下划线样式外，文字与边框之间保留 gapPadding
+    final double gap = widget.variant == AntInputVariant.underlined
+        ? 0
+        : widget.gapPadding ?? 4;
+    final EdgeInsets edgeInsets =
+        padding?.resolve(Directionality.of(context)) ?? EdgeInsets.zero;
+    return EdgeInsets.only(
+      left: edgeInsets.left + gap,
+      right: edgeInsets.right + gap,
+    );
   }
 
   Widget? _suffixIcon() {
@@ -361,51 +326,59 @@ class _InputState extends State<AntInput> with MaterialStateMixin {
     final StateStyle stateStyle = const _AntInputStyle().merge(widget.style);
     final Style? resolved = stateStyle.resolve(materialStates);
 
-    Widget field = TextField(
-      textAlign: _textAlign,
-      readOnly: widget.readOnly,
-      enabled: !widget.disabled,
-      controller: _controller,
-      focusNode: _focusNode,
-      obscureText: widget.type == AntInputType.password && _obscureText,
-      cursorColor: theme.colorPrimary,
-      cursorWidth: 1,
-      textAlignVertical: TextAlignVertical.center,
-      style: TextStyle(
-        fontSize: resolved?.fontSize,
-        color: theme.colorText,
+    final Widget? suffix = _suffixIcon();
+    Widget field = Container(
+      decoration: _fieldDecoration(theme),
+      alignment: Alignment.center,
+      child: Row(
+        children: [
+          if (widget.prefix != null)
+            ConstrainedBox(
+              constraints: const BoxConstraints(minWidth: 48),
+              child: Center(widthFactor: 1, child: widget.prefix),
+            ),
+          Expanded(
+            child: Padding(
+              padding: _contentPadding(resolved),
+              child: AntTextFieldCore(
+                textAlign: _textAlign,
+                readOnly: widget.readOnly,
+                enabled: !widget.disabled,
+                controller: _controller,
+                focusNode: _focusNode,
+                obscureText:
+                    widget.type == AntInputType.password && _obscureText,
+                cursorColor: theme.colorPrimary,
+                style: TextStyle(
+                  fontSize: resolved?.fontSize,
+                  color: theme.colorText,
+                ),
+                keyboardType: widget.type == AntInputType.number
+                    ? const TextInputType.numberWithOptions(decimal: true)
+                    : TextInputType.text,
+                hintText: widget.placeholder,
+                hintStyle: TextStyle(
+                  color: theme.colorTextPlaceholder,
+                ).merge(widget.placeholderTextStyle),
+                inputFormatters: [
+                  if (widget.type == AntInputType.number)
+                    _DecimalTextInputFormatter(),
+                ],
+                onChanged: widget.onChange,
+                onTapOutside: (_) => _focusNode.unfocus(),
+              ),
+            ),
+          ),
+          if (suffix != null)
+            ConstrainedBox(
+              constraints: BoxConstraints(
+                maxHeight: _height,
+                minWidth: _height,
+              ),
+              child: Center(widthFactor: 1, child: suffix),
+            ),
+        ],
       ),
-      keyboardType: widget.type == AntInputType.number
-          ? const TextInputType.numberWithOptions(decimal: true)
-          : TextInputType.text,
-      decoration: InputDecoration(
-        isDense: true,
-        prefixIcon: widget.prefix,
-        suffixIcon: _suffixIcon(),
-        suffixIconConstraints: BoxConstraints(
-          maxHeight: _height,
-          minWidth: _height,
-        ),
-        hintText: widget.placeholder,
-        hintStyle: TextStyle(
-          color: theme.colorTextPlaceholder,
-        ).merge(widget.placeholderTextStyle),
-        border: _border(theme),
-        enabledBorder: _border(theme),
-        focusColor: theme.colorPrimary,
-        focusedBorder: _focusedBorder(theme),
-        disabledBorder: _border(theme),
-        filled: widget.variant == AntInputVariant.filled,
-        fillColor: theme.colorFillTertiary,
-        contentPadding: _contentPadding(resolved),
-      ),
-      inputFormatters: [
-        if (widget.type == AntInputType.number) _DecimalTextInputFormatter(),
-      ],
-      onChanged: widget.onChange,
-      onTapOutside: (_) {
-        _focusNode.unfocus();
-      },
     );
 
     if (widget.disabled) {

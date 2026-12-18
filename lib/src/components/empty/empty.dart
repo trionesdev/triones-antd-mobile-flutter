@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/svg.dart';
+import '../base/palette.dart';
 
 /// @component AntEmpty 空状态
 class AntEmpty extends StatelessWidget {
@@ -43,7 +44,7 @@ class AntEmpty extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(16),
         alignment: Alignment.center,
-        decoration: const BoxDecoration(color: Colors.white),
+        decoration: const BoxDecoration(color: AntPalette.white),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [

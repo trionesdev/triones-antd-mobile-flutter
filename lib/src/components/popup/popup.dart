@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 
 import '../theme/theme.dart';
+import '../base/palette.dart';
 
 enum AntPopupPosition { top, bottom, left, right, center }
 
@@ -10,8 +11,8 @@ class AntPopup {
     required BuildContext context,
 
     /// @description 背景颜色
-    /// @default Colors.white
-    Color? color = Colors.white,
+    /// @default AntPalette.white
+    Color? color = AntPalette.white,
 
     /// @description 弹出位置
     /// @default AntPopupPosition.bottom
@@ -47,7 +48,7 @@ class AntPopup {
 
 Future<T?> showAntPopup<T>({
   required BuildContext context,
-  Color? color = Colors.white,
+  Color? color = AntPalette.white,
   AntPopupPosition position = AntPopupPosition.bottom,
   double? width,
   double? height,
@@ -114,19 +115,19 @@ Future<T?> showAntPopup<T>({
     context: context,
     barrierDismissible: true,
     barrierLabel: "Dismiss",
-    barrierColor: Colors.black54,
+    barrierColor: AntPalette.black54,
     transitionDuration: const Duration(milliseconds: 250),
     pageBuilder: (context, animation1, animation2) {
       AntThemeData themeData = AntTheme.of(context);
       return Align(
         alignment: computeAlignment(),
         child: Ant(
-          color: Colors.transparent,
+          color: AntPalette.transparent,
           child: Container(
             width: computeWidth(),
             height: computeHeight(),
             decoration: BoxDecoration(
-              color: color ?? Colors.white,
+              color: color ?? AntPalette.white,
               borderRadius: computeBorderRadius(themeData),
             ),
             clipBehavior: Clip.antiAlias,

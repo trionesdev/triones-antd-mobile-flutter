@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
+import '../base/palette.dart';
 
 enum AntToastPosition { top, bottom, center }
 
@@ -32,7 +33,7 @@ class AntToastRoute<T> extends PopupRoute<T> {
       Text contentText = content as Text;
       return Text(
         contentText.data!,
-        style: TextStyle(color: Colors.white).merge(contentText.style),
+        style: TextStyle(color: AntPalette.white).merge(contentText.style),
       );
     } else {
       return content;
@@ -57,7 +58,7 @@ class AntToastRoute<T> extends PopupRoute<T> {
   }
 
   @override
-  Color? get barrierColor => Colors.transparent;
+  Color? get barrierColor => AntPalette.transparent;
 
   @override
   bool get barrierDismissible => false;
@@ -77,7 +78,7 @@ class AntToastRoute<T> extends PopupRoute<T> {
     StateStyle stateStyle = _AntToastStyle(context: context);
     stateStyle = stateStyle.merge(style);
     return Ant(
-      color: Colors.transparent,
+      color: AntPalette.transparent,
       child: Align(
         alignment: alignment(),
         child: Container(
@@ -90,7 +91,7 @@ class AntToastRoute<T> extends PopupRoute<T> {
               if (icon != null)
                 Icon(
                   icon!.icon,
-                  color: icon!.color ?? Colors.white,
+                  color: icon!.color ?? AntPalette.white,
                   size: icon!.size ?? 36,
                 ),
               if (content != null) contentRender()!,
@@ -112,7 +113,7 @@ class _AntToastStyle extends StateStyle {
     AntThemeData themeData = AntTheme.of(context);
     return Style(
       borderRadius: themeData.borderRadius,
-      backgroundColor: Colors.black54,
+      backgroundColor: AntPalette.black54,
       padding: StylePadding.all(16),
     );
   }

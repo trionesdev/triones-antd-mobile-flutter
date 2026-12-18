@@ -20,7 +20,7 @@ import 'antd_localizations_zh.dart';
 /// ```dart
 /// import 'l10n/antd_localizations.dart';
 ///
-/// return MaterialApp(
+/// return AntApp(
 ///   localizationsDelegates: AntdLocalizations.localizationsDelegates,
 ///   supportedLocales: AntdLocalizations.supportedLocales,
 ///   home: MyApplicationHome(),
@@ -78,15 +78,15 @@ abstract class AntdLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
-  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// AntApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.

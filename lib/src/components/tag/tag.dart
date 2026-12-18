@@ -1,7 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 
 import '../theme/theme.dart';
+import '../base/palette.dart';
+import '../base/widget_states.dart';
 
 enum AntTagType { success, processing, error, warning }
 
@@ -39,7 +41,7 @@ class AntTag extends StatefulWidget {
   State<StatefulWidget> createState() => _AntTagState();
 }
 
-class _AntTagState extends State<AntTag> with MaterialStateMixin {
+class _AntTagState extends State<AntTag> with AntWidgetStateMixin {
   Widget child(StateStyle style) {
     if (widget.label != null) {
       return Text(
@@ -95,8 +97,8 @@ class _AntTagState extends State<AntTag> with MaterialStateMixin {
                       color: widget.closeIcon!.color ?? themeData.colorBorder,
                     )
                   : Icon(
-                      Icons.close,
-                      size: 12,
+                      AntIcons.closeOutline,
+                      size: 10,
                       color: themeData.colorBorder,
                     ),
             )
@@ -136,7 +138,7 @@ class _AntTagStyle extends StateStyle {
 
   Color? textColor() {
     if (tag.type == null && tag.color != null) {
-      return Colors.white;
+      return AntPalette.white;
     }
     Color? color = computedColor();
     if (color != null) {

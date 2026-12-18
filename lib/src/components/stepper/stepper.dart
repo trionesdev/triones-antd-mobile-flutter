@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 
@@ -300,15 +300,9 @@ class _AntStepperState extends State<AntStepper> {
     required AntThemeData theme,
     required bool isLeft,
   }) {
-    final radius = BorderRadius.horizontal(
-      left: isLeft ? Radius.circular(theme.borderRadius) : Radius.zero,
-      right: isLeft ? Radius.zero : Radius.circular(theme.borderRadius),
-    );
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
         onTap: disabled ? null : onTap,
-        borderRadius: radius,
         child: SizedBox(
           width: _height,
           height: _height,
@@ -320,7 +314,6 @@ class _AntStepperState extends State<AntStepper> {
                 : theme.colorTextBase,
           ),
         ),
-      ),
     );
   }
 

@@ -1,5 +1,5 @@
 import 'package:antd_flutter_example/demo_block.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 
 class TabBarPage extends StatefulWidget {
@@ -27,7 +27,7 @@ class _TabBarPageState extends State<TabBarPage> {
                     },
                     children: [
                       AntTabBarItem(
-                        icon: Icon(Icons.home),
+                        icon: Icon(AntIcons.homeOutline),
                         label: Text("首页"),
                         antKey: 'index',
                         activeColor: Color(0xff1677FF),
@@ -36,7 +36,7 @@ class _TabBarPageState extends State<TabBarPage> {
                         },
                       ),
                       AntTabBarItem(
-                        icon: Icon(Icons.search),
+                        icon: Icon(AntIcons.searchOutline),
                         label: Text("搜索"),
                         antKey: 'search',
                       ),
@@ -52,8 +52,8 @@ class _TabBarPageState extends State<TabBarPage> {
                   AntTabBar(
                     children: [
                       AntTabBarItem(
-                        icon: Icon(Icons.home),
-                        activeIcon: Icon(Icons.account_box),
+                        icon: Icon(AntIcons.homeOutline),
+                        activeIcon: Icon(AntIcons.userContactOutline),
                         labelText: "首页",
                         antKey: 'index',
                         activeColor: Color(0xff1677FF),
@@ -62,7 +62,7 @@ class _TabBarPageState extends State<TabBarPage> {
                         },
                       ),
                       AntTabBarItem(
-                        icon: Icon(Icons.search),
+                        icon: Icon(AntIcons.searchOutline),
                         labelText: "搜索",
                         antKey: 'search',
                       ),

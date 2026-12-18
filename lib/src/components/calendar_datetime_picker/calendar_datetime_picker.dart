@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
 import '../popup/popup.dart';
 import 'CalendarDatetimePickerView.dart';
+import '../base/overlay.dart';
 
 /// @component CalendarDatetimePicker 日历时间选择器
 class AntCalendarDatetimePicker {
@@ -27,7 +27,7 @@ Future<T?> showAntCalendarDatetimePicker<T>({
   DateTime? value,
   ValueChanged<DateTime?>? onOk,
 }) {
-  return showModalBottomSheet(
+  return showAntBottomSheet(
     context: context,
     isScrollControlled: true,
     builder: (BuildContext context) {

@@ -1,5 +1,5 @@
 import 'package:antd_flutter_example/demo_block.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 
 class FormPage extends StatefulWidget {
@@ -36,7 +36,7 @@ class _FormPageState extends State<FormPage> {
   @override
   Widget build(BuildContext context) {
     return AntScaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AntColors.white,
       appBar: AntAppBar(title: Text('Form')),
       body: SingleChildScrollView(
         child: Column(
@@ -88,7 +88,7 @@ class _FormPageState extends State<FormPage> {
                           value: field.value,
                           onChange: field.didChange,
                           placeholder: '请输入用户名',
-                          prefix: Icon(Icons.person),
+                          prefix: Icon(AntIcons.userOutline),
                         );
                       },
                     ),
@@ -108,7 +108,7 @@ class _FormPageState extends State<FormPage> {
                           onChange: field.didChange,
                           type: AntInputType.password,
                           placeholder: '请输入密码',
-                          prefix: Icon(Icons.lock),
+                          prefix: Icon(AntIcons.lockOutline),
                         );
                       },
                     ),
@@ -169,7 +169,7 @@ class _FormPageState extends State<FormPage> {
                           value: field.value,
                           onChange: field.didChange,
                           placeholder: '请输入用户名',
-                          prefix: Icon(Icons.person),
+                          prefix: Icon(AntIcons.userOutline),
                         );
                       },
                     ),
@@ -313,7 +313,7 @@ class _FormPageState extends State<FormPage> {
                               ),
                               GestureDetector(
                                 onTap: () => {operations.remove!(field.index)},
-                                child: Icon(Icons.delete),
+                                child: Icon(AntIcons.deleteOutline),
                               ),
                             ],
                           );
@@ -418,7 +418,7 @@ class _FormPageState extends State<FormPage> {
                                     onTap: () => {
                                       operations.remove(field.index),
                                     },
-                                    child: Icon(Icons.delete),
+                                    child: Icon(AntIcons.deleteOutline),
                                   ),
                                 ],
                               ),

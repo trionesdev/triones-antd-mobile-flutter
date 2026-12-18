@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
+import '../base/widget_states.dart';
 
 class AntSearchBarStyles {
   const AntSearchBarStyles({
@@ -50,7 +51,7 @@ class AntSearchBar extends StatefulWidget {
   State<StatefulWidget> createState() => _SearchBarState();
 }
 
-class _SearchBarState extends State<AntSearchBar> with MaterialStateMixin {
+class _SearchBarState extends State<AntSearchBar> with AntWidgetStateMixin {
   String? _value;
   bool _focused = false;
 
@@ -75,7 +76,7 @@ class _SearchBarState extends State<AntSearchBar> with MaterialStateMixin {
     Widget? cancelIcon;
     if (_value != null && _value != '' && widget.allowClear == true) {
       cancelIcon = GestureDetector(
-        child: Icon(Icons.cancel_rounded, color: Color(0xffCCCCCC), size: 20),
+        child: Icon(AntIcons.closeCircleFill, color: Color(0xffCCCCCC), size: 16),
         onTap: () {
           setState(() {
             _value = null;

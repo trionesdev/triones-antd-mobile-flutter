@@ -1,9 +1,10 @@
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import 'picker_view_column.dart';
 import 'types.dart';
+import '../base/palette.dart';
 
 class AntPickerViewMultiColumns extends StatefulWidget {
   const AntPickerViewMultiColumns({
@@ -143,7 +144,7 @@ class _AntPickerViewMultiColumnsState extends State<AntPickerViewMultiColumns> {
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: [Colors.white, Colors.white.withAlpha(0)],
+                      colors: [AntPalette.white, AntPalette.white.withAlpha(0)],
                     ),
                   ),
                 ),
@@ -152,10 +153,10 @@ class _AntPickerViewMultiColumnsState extends State<AntPickerViewMultiColumns> {
                 height: widget.itemHeight,
                 width: MediaQuery.of(context).size.width,
                 decoration: BoxDecoration(
-                  // color: Colors.grey
+                  // color: AntPalette.grey
                   border: Border(
-                    top: BorderSide(color: Colors.grey, width: 0.5),
-                    bottom: BorderSide(color: Colors.grey, width: 0.5),
+                    top: BorderSide(color: AntPalette.grey, width: 0.5),
+                    bottom: BorderSide(color: AntPalette.grey, width: 0.5),
                   ),
                 ),
               ),
@@ -166,7 +167,7 @@ class _AntPickerViewMultiColumnsState extends State<AntPickerViewMultiColumns> {
                     gradient: LinearGradient(
                       begin: Alignment.bottomCenter,
                       end: Alignment.topCenter,
-                      colors: [Colors.white, Colors.white.withAlpha(0)],
+                      colors: [AntPalette.white, AntPalette.white.withAlpha(0)],
                     ),
                   ),
                 ),

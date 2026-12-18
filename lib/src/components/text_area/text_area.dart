@@ -1,5 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
+import '../base/palette.dart';
+import '../base/text_field.dart';
+import '../base/widget_states.dart';
 
 class AntTextArea extends StatefulWidget {
   const AntTextArea({
@@ -29,7 +32,7 @@ class AntTextArea extends StatefulWidget {
   State<StatefulWidget> createState() => _AntTextAreaState();
 }
 
-class _AntTextAreaState extends State<AntTextArea> with MaterialStateMixin {
+class _AntTextAreaState extends State<AntTextArea> with AntWidgetStateMixin {
   final TextEditingController _controller = TextEditingController();
   final FocusNode _focusNode = FocusNode();
   bool passwordVisible = true;
@@ -75,30 +78,18 @@ class _AntTextAreaState extends State<AntTextArea> with MaterialStateMixin {
           widget.decoration ?? style.resolve(materialStates)?.decoration,
       // height: widget.height,
       padding: style.resolve(materialStates)?.computedPadding,
-      child: TextField(
+      child: AntTextFieldCore(
         minLines: widget.minLines,
-        maxLines: widget.maxLines  ,
+        maxLines: widget.maxLines,
         controller: _controller,
         focusNode: _focusNode,
-        cursorColor: Colors.black,
+        cursorColor: AntPalette.black,
+        keyboardType: TextInputType.multiline,
         style: TextStyle(fontSize: style.resolve(materialStates)?.fontSize),
-        decoration: InputDecoration(
-          hintText: widget.placeholder,
-          hintStyle: TextStyle(color: Colors.grey),
-          // 提示文本
-          border: OutlineInputBorder(
-            borderSide: BorderSide.none,
-          ),
-          contentPadding: EdgeInsets.zero,
-        ),
-        onChanged: (value) {
-          if (widget.onChange != null) {
-            widget.onChange!(value);
-          }
-        },
-        onEditingComplete: () {
-
-        },
+        hintText: widget.placeholder,
+        hintStyle: const TextStyle(color: AntPalette.grey),
+        onChanged: (value) => widget.onChange?.call(value),
+        onTapOutside: (_) => _focusNode.unfocus(),
       ),
     );
   }

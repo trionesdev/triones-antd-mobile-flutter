@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../../trionesdev_antd_mobile.dart';
+import '../base/line.dart';
 
 enum AntDividerDirection { horizontal, vertical }
 
@@ -82,18 +83,18 @@ class _AntDividerState extends State<AntDivider> {
     return (() {
       if (widget.direction == AntDividerDirection.horizontal) {
         if (widget.child == null) {
-          return Divider(color: color, thickness: widget.thickness);
+          return AntHorizontalLine(color: color, thickness: widget.thickness);
         } else {
           return Row(
             children: [
               Expanded(
                 flex: leftFlex(),
-                child: Divider(endIndent: 16, color: color),
+                child: AntHorizontalLine(endIndent: 16, color: color),
               ),
               widget.child!,
               Expanded(
                 flex: rightFlex(),
-                child: Divider(indent: 16, color: color),
+                child: AntHorizontalLine(indent: 16, color: color),
               ),
             ],
           );
@@ -101,7 +102,7 @@ class _AntDividerState extends State<AntDivider> {
       } else {
         return SizedBox(
           height: widget.height ?? 10,
-          child: VerticalDivider(color: color),
+          child: AntVerticalLine(color: color),
         );
       }
     })();

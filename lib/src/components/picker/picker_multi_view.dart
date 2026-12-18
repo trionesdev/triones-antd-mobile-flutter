@@ -1,9 +1,11 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 import 'package:trionesdev_antd_mobile/src/components/picker/picker_view_multi_columns.dart';
 
 import '../theme/theme.dart';
+import '../base/palette.dart';
+import '../base/widget_states.dart';
 
 class AntPickerMultiView extends StatefulWidget {
   const AntPickerMultiView({
@@ -36,7 +38,7 @@ class AntPickerMultiView extends StatefulWidget {
 }
 
 class _AntPickerMultiViewState extends State<AntPickerMultiView>
-    with MaterialStateMixin {
+    with AntWidgetStateMixin {
   // double viewHeight = 0;
   bool _cascade = false;
   List<AntPickerOption?> _value = [];
@@ -69,7 +71,7 @@ class _AntPickerMultiViewState extends State<AntPickerMultiView>
         Container(
           height: 40,
           decoration: BoxDecoration(
-            border: Border(bottom: BorderSide(color: Colors.grey, width: 0.5)),
+            border: Border(bottom: BorderSide(color: AntPalette.grey, width: 0.5)),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,

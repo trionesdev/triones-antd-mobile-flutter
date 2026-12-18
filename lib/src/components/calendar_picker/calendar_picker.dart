@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../../trionesdev_antd_mobile.dart';
+import '../base/overlay.dart';
 
 class AntCalendarPicker {
   static Future<T?> show<T>({
@@ -33,7 +33,7 @@ Future<T?> showAntCalendarPicker<T>({
   DateTime? value,
   ValueChanged<DateTime?>? onOk,
 }) {
-  return showModalBottomSheet(
+  return showAntBottomSheet(
     context: context,
     isScrollControlled: true,
     builder: (context) {
@@ -54,7 +54,7 @@ Future<T?> showAntCalendarRangePicker<T>({
   List<DateTime>? value,
   ValueChanged<List<DateTime?>?>? onOk,
 }) {
-  return showModalBottomSheet(
+  return showAntBottomSheet(
     context: context,
     isScrollControlled: true,
     builder: (BuildContext context) {

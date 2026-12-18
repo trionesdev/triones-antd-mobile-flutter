@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 
 import '../constants.dart';
+import '../base/palette.dart';
 
 /// @component AntInputNumber 数字输入框
 class AntInputNumber extends StatefulWidget {
@@ -150,7 +151,7 @@ class _AntInputNumberState extends State<AntInputNumber> {
       child: Container(
         height: _height,
         decoration: BoxDecoration(
-          color: Colors.grey[200],
+          color: AntPalette.grey200,
           borderRadius: BorderRadius.circular(theme.borderRadius),
         ),
         constraints: BoxConstraints(),
@@ -180,8 +181,8 @@ class _AntInputNumberState extends State<AntInputNumber> {
                   size: _height / 2,
                   color:
                       widget.disabled
-                          ? Colors.grey
-                          : (_isMin ? Colors.grey : null),
+                          ? AntPalette.grey
+                          : (_isMin ? AntPalette.grey : null),
                 ),
               ),
             ),
@@ -193,11 +194,11 @@ class _AntInputNumberState extends State<AntInputNumber> {
                 controller: _controller,
                 focusNode: _focusNode,
                 style: TextStyle(
-                  color: widget.disabled ? Colors.grey : Colors.black,
+                  color: widget.disabled ? AntPalette.grey : AntPalette.black,
                 ),
                 textAlign: TextAlign.center,
-                cursorColor: Colors.grey,
-                backgroundCursorColor: Colors.grey,
+                cursorColor: AntPalette.grey,
+                backgroundCursorColor: AntPalette.grey,
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                 onTapOutside: (event) {
                   _focusNode.unfocus();
@@ -230,8 +231,8 @@ class _AntInputNumberState extends State<AntInputNumber> {
                   size: _height / 2,
                   color:
                       widget.disabled
-                          ? Colors.grey
-                          : (_isMax ? Colors.grey : null),
+                          ? AntPalette.grey
+                          : (_isMax ? AntPalette.grey : null),
                 ),
               ),
             ),

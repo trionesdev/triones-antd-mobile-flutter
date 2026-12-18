@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
+import '../base/palette.dart';
 
 enum AntDialogType { alert, confirm }
 
@@ -170,7 +171,7 @@ class AntDialogStyle extends StateStyle {
   Style get style {
     AntThemeData themeData = AntTheme.of(context);
     return Style(
-      backgroundColor: Colors.white,
+      backgroundColor: AntPalette.white,
       borderRadius: themeData.borderRadius,
     );
   }

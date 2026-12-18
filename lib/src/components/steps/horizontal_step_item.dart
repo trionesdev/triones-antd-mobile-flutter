@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../../trionesdev_antd_mobile.dart';
 import 'circle_point.dart';
+import '../base/palette.dart';
 
 class HorizontalStepItem extends StatefulWidget {
   const HorizontalStepItem({
@@ -232,7 +233,7 @@ class _HorizontalLinePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint();
-    paint.color = color ?? Colors.black87;
+    paint.color = color ?? AntPalette.black87;
     paint.strokeWidth = 1;
     paint.style = PaintingStyle.stroke;
     canvas.drawLine(

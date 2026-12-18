@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
+import '../base/palette.dart';
+import '../base/widget_states.dart';
 
 class AntTabItemStruct {
   AntTabItemStruct({
@@ -89,7 +91,7 @@ class AntTabs extends StatefulWidget {
   }
 }
 
-class AntTabsState extends State<AntTabs> with MaterialStateMixin {
+class AntTabsState extends State<AntTabs> with AntWidgetStateMixin {
   ScrollController? _scrollController;
   List<AntTabItemStruct> _items = [];
   int _generation = 0;
@@ -191,7 +193,7 @@ class AntTabsState extends State<AntTabs> with MaterialStateMixin {
       );
     } else {
       if (kIsWeb) {
-        tabHeader = Scrollbar(
+        tabHeader = RawScrollbar(
           controller: _scrollController,
           thickness: 2,
           child: SingleChildScrollView(
@@ -344,7 +346,7 @@ class AntTab extends StatefulWidget {
   State<StatefulWidget> createState() => AntTabState();
 }
 
-class AntTabState extends State<AntTab> with MaterialStateMixin {
+class AntTabState extends State<AntTab> with AntWidgetStateMixin {
   bool _active = false;
   _AntTabsScope? _ancestor;
 
@@ -443,7 +445,7 @@ class _AntTabItemStyle extends StateStyle {
     AntThemeData themeData = AntTheme.of(context);
     return Style(
       color: active ? themeData.colorPrimary : null,
-      backgroundColor: Colors.white,
+      backgroundColor: AntPalette.white,
       padding: StylePadding.symmetric(vertical: 8, horizontal: 8),
       borderBottom:
           active

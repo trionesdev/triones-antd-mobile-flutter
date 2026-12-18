@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
+import '../base/palette.dart';
 
 class AntTimelineItemStruct {
   AntTimelineItemStruct({this.icon, this.content, this.latest, this.lineType});
@@ -107,7 +108,7 @@ class AntTimelineItem extends StatelessWidget {
                 Positioned(
                     top: 4,
                     child: Container(
-                      color: Colors.white,
+                      color: AntPalette.white,
                       alignment: Alignment.topCenter,
                       child: AntTimelineCirclePoint(),
                     ))
@@ -139,7 +140,7 @@ class AntTimelineCirclePoint extends StatelessWidget {
 }
 
 class AntTimelineCirclePainter extends CustomPainter {
-  AntTimelineCirclePainter({this.color = Colors.blue});
+  AntTimelineCirclePainter({this.color = AntPalette.blue});
 
   final Color color;
 

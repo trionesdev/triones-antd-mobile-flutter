@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 
@@ -29,8 +29,8 @@ class _EmptyPageState extends State<EmptyPage> {
                 title: "自定义内容",
                 child: AntEmpty(
                   image: Icon(
-                    Icons.hourglass_empty,
-                    color: Colors.grey,
+                    AntIcons.clockCircleOutline,
+                    color: AntColors.grey,
                   ),
                 ),
               )

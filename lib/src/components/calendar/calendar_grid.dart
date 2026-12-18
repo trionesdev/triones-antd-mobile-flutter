@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../../trionesdev_antd_mobile.dart';
+import '../base/palette.dart';
 
 class AntCalendarDateCell extends StatefulWidget {
   const AntCalendarDateCell({
@@ -65,21 +66,21 @@ class AntCalendarDateCellState extends State<AntCalendarDateCell> {
     } else if (betweenSelectRange()) {
       return themeData.colorPrimaryBg;
     } else if (overCurrentMonth()) {
-      return Colors.white;
+      return AntPalette.white;
     } else {
-      return Colors.white;
+      return AntPalette.white;
     }
   }
 
   Color textColor() {
     if (overCurrentMonth()) {
-      return Colors.grey;
+      return AntPalette.grey;
     } else if (selected()) {
-      return Colors.white;
+      return AntPalette.white;
     } else if (betweenSelectRange()) {
-      return Colors.black;
+      return AntPalette.black;
     } else {
-      return Colors.black;
+      return AntPalette.black;
     }
   }
 

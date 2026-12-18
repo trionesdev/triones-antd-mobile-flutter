@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 import 'package:trionesdev_antd_mobile/src/components/modal/modal_view.dart';
+import '../base/overlay.dart';
 
 class AntModal {
   static Future<T?> show<T>({
@@ -14,7 +15,7 @@ class AntModal {
     List<Widget>? actions,
     bool? closeOnAction = false,
   }) {
-    return showDialog(
+    return showAntDialogRoute(
         context: context,
         barrierDismissible: closeOnMaskClick ?? false,
         builder: (context) {
@@ -39,7 +40,7 @@ class AntModal {
       String? confirmText,
       Function? onConfirm,
       bool? showCloseButton}) {
-    return showDialog(
+    return showAntDialogRoute(
         context: context,
         barrierDismissible: closeOnMaskClick ?? false,
         builder: (context) {
@@ -75,7 +76,7 @@ class AntModal {
       Function? onConfirm,
       Function? onCancel,
       bool? showCloseButton}) {
-    return showDialog(
+    return showAntDialogRoute(
         context: context,
         barrierDismissible: closeOnMaskClick ?? false,
         builder: (context) {
@@ -127,7 +128,7 @@ Future<T?> showAntModal<T>({
   List<Widget>? actions,
   bool? closeOnAction = false,
 }) {
-  return showDialog(
+  return showAntDialogRoute(
       context: context,
       barrierDismissible: closeOnMaskClick ?? false,
       builder: (context) {
@@ -152,7 +153,7 @@ Future<T?> showAntAlertModal<T>(
     String? confirmText,
     Function? onConfirm,
     bool? showCloseButton}) {
-  return showDialog(
+  return showAntDialogRoute(
       context: context,
       barrierDismissible: closeOnMaskClick ?? false,
       builder: (context) {
@@ -188,7 +189,7 @@ Future<T?> showAntConfirmModal<T>(
     Function? onConfirm,
     Function? onCancel,
     bool? showCloseButton}) {
-  return showDialog(
+  return showAntDialogRoute(
       context: context,
       barrierDismissible: closeOnMaskClick ?? false,
       builder: (context) {

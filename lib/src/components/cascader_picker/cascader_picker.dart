@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 
 import 'cascader_picker_view.dart';
+import '../base/overlay.dart';
 
 class AntCascaderPickerOption {
   final String? label;
@@ -47,7 +47,7 @@ Future<T?> showAntCascaderPicker<T>({
   ValueChanged<List<AntCascaderPickerOption?>?>? onOk,
   Function? onCancel,
 }) {
-  return showModalBottomSheet(
+  return showAntBottomSheet(
     context: context,
     builder: (context) {
       return SafeArea(

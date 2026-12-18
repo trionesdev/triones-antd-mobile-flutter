@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
+import '../base/palette.dart';
 
 /// @component AntImage 图片
 class AntImage extends StatefulWidget {
@@ -80,7 +81,7 @@ class _AntImageState extends State<AntImage> {
             child: Column(
               children: [
                 Container(
-                  decoration: BoxDecoration(color: Colors.white),
+                  decoration: BoxDecoration(color: AntPalette.white),
                   padding: EdgeInsets.all(8),
                   child: Row(
                     children: [
@@ -88,7 +89,7 @@ class _AntImageState extends State<AntImage> {
                         onTap: () {
                           Navigator.maybePop(context);
                         },
-                        child: Icon(Icons.arrow_back),
+                        child: Icon(AntIcons.leftOutline, size: 20),
                       ),
                     ],
                   ),

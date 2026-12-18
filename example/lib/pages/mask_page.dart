@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 
@@ -35,7 +35,7 @@ class _MaskPageState extends State<MaskPage> {
                           child: Container(
                             width: 100,
                             height: 100,
-                            color: Colors.white,
+                            color: AntColors.white,
                             child: Text("背景蒙层"),
                           ));
                     },

@@ -1,7 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/src/components/constants.dart';
 import 'package:trionesdev_antd_mobile/src/components/types.dart';
 import 'package:trionesdev_antd_mobile/src/icons/icons.dart';
+import '../base/line.dart';
+import '../base/palette.dart';
 
 /// @component AntCellGroup 单元格组
 class AntCellGroup extends StatefulWidget {
@@ -126,7 +128,7 @@ class AntCellGroupState extends State<AntCellGroup> {
             widget.titleText ?? '',
             style:
                 widget.titleStyle ??
-                const TextStyle(fontSize: 14, color: Colors.grey),
+                const TextStyle(fontSize: 14, color: AntPalette.grey),
           ),
     );
   }
@@ -141,7 +143,7 @@ class AntCellGroupState extends State<AntCellGroup> {
     for (int i = 0; i < children.length; i++) {
       items.add(children[i]);
       if (widget.showDivider && i != children.length - 1) {
-        items.add(const Divider(height: 0));
+        items.add(const AntHorizontalLine(height: 0));
       }
     }
     return Column(children: items);
@@ -350,7 +352,7 @@ class _AntCellState extends State<AntCell> {
     }
     return Text(
       widget.placeholderText ?? '',
-      style: const TextStyle(color: Colors.grey),
+      style: const TextStyle(color: AntPalette.grey),
     );
   }
 
@@ -391,7 +393,7 @@ class _AntCellState extends State<AntCell> {
   Widget get _arrowIcon {
     return widget.arrowIcon ??
         _group?.arrowIcon ??
-        Icon(AntIcons.rightOutline, size: 14, color: Colors.grey);
+        Icon(AntIcons.rightOutline, size: 14, color: AntPalette.grey);
   }
 
   @override

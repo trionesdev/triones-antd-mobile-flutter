@@ -1,9 +1,10 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../../trionesdev_antd_mobile.dart';
 import 'types.dart';
+import '../base/palette.dart';
 
 class ProgressCirclePainter extends CustomPainter {
   ProgressCirclePainter({
@@ -60,7 +61,7 @@ class ProgressCirclePainter extends CustomPainter {
   }
 
   TextSpan textSpan(Size size) {
-    Color? innerStrokeColor = Colors.black;
+    Color? innerStrokeColor = AntPalette.black;
     if (percent >= 100) {
       innerStrokeColor = strokeColor;
     }
@@ -115,7 +116,7 @@ class ProgressCirclePainter extends CustomPainter {
     final radius = math.min(size.width, size.height) / 2 - strokeWidth / 2;
     final backgroundPaint =
     Paint()
-      ..color = railColor ?? Colors.grey
+      ..color = railColor ?? AntPalette.grey
       ..style =
           PaintingStyle
               .stroke // 描边
@@ -124,7 +125,7 @@ class ProgressCirclePainter extends CustomPainter {
 
     final progressPaint =
     Paint()
-      ..color = strokeColor ?? Colors.blue
+      ..color = strokeColor ?? AntPalette.blue
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth
       ..strokeCap = finalStrokeLineCap;

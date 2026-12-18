@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 
 import '../theme/theme.dart';
+import '../base/widget_states.dart';
 
 enum AntAlertType { info, success, warning, error }
 
@@ -81,20 +81,24 @@ class AntAlert extends StatefulWidget {
   State<StatefulWidget> createState() => _AntAlertState();
 }
 
-class _AntAlertState extends State<AntAlert> with MaterialStateMixin {
+class _AntAlertState extends State<AntAlert> with AntWidgetStateMixin {
   Widget? icon() {
     switch (widget.type) {
       case AntAlertType.info:
-        return Icon(Icons.info, color: AntTheme.of(context).colorPrimary);
+        return Icon(AntIcons.informationCircleFill,
+          size: 20, color: AntTheme.of(context).colorPrimary);
       case AntAlertType.success:
         return Icon(
-          Icons.check_circle,
+          AntIcons.checkCircleFill,
+          size: 20,
           color: AntTheme.of(context).colorSuccess,
         );
       case AntAlertType.warning:
-        return Icon(Icons.warning, color: AntTheme.of(context).colorWarning);
+        return Icon(AntIcons.exclamationCircleFill,
+          size: 20, color: AntTheme.of(context).colorWarning);
       case AntAlertType.error:
-        return Icon(Icons.error, color: AntTheme.of(context).colorError);
+        return Icon(AntIcons.closeCircleFill,
+          size: 20, color: AntTheme.of(context).colorError);
       default:
         return null;
     }
@@ -156,7 +160,7 @@ class _AntAlertState extends State<AntAlert> with MaterialStateMixin {
                   onTap: () {
                     widget.onClose?.call();
                   },
-                  child: Icon(Icons.close),
+                  child: Icon(AntIcons.closeOutline, size: 16),
                 ),
             ],
           ),

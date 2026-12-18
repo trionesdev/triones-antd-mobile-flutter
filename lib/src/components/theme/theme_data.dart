@@ -1,7 +1,7 @@
 library;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:trionesdev_antd_mobile/src/components/theme/ant_app_bar_theme_data.dart';
 
@@ -841,33 +841,6 @@ class AntThemeData with Diagnosticable {
     AntThemeData? localTextGeometry,
   ) {
     return baseTheme ?? AntThemeData();
-  }
-
-  ThemeData toMaterialThemeData() {
-    return ThemeData(
-      splashFactory: NoSplash.splashFactory,
-      //移除水纹效果
-      splashColor: Colors.transparent,
-      highlightColor: Colors.transparent,
-      shadowColor: Colors.transparent,
-      //移除阴影效果
-      textTheme: TextTheme(),
-
-      appBarTheme: AppBarTheme(
-        surfaceTintColor: appBarTheme.surfaceTintColor ?? Colors.grey,
-        systemOverlayStyle: appBarTheme.systemOverlayStyle,
-      ),
-      bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor: colorBgBase,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(borderRadius),
-            topRight: Radius.circular(borderRadius),
-          ),
-        ),
-      ),
-      dialogTheme: DialogThemeData(backgroundColor: colorBgBase),
-    );
   }
 
   @override

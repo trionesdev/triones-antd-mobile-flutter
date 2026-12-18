@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../../trionesdev_antd_mobile.dart';
+import '../base/palette.dart';
 
 class ProgressLinePainter extends CustomPainter {
   ProgressLinePainter({
@@ -56,10 +57,10 @@ class ProgressLinePainter extends CustomPainter {
     final double luminance = strokeColor.computeLuminance();
     if (luminance < 0.4) {
       // 亮度低于阈值，背景偏暗，使用白色文本
-      return Colors.white;
+      return AntPalette.white;
     } else {
       // 亮度高于或等于阈值，背景偏亮，使用黑色文本
-      return Colors.black;
+      return AntPalette.black;
     }
   }
 
@@ -67,7 +68,7 @@ class ProgressLinePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final backgroundPaint =
         Paint()
-          ..color = railColor ?? Colors.grey.shade200
+          ..color = railColor ?? AntPalette.grey200
           ..style = PaintingStyle.fill;
 
     final backgroundRect = Rect.fromLTWH(0, 0, size.width, size.height);

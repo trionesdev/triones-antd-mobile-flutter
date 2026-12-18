@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 class AntColor extends ColorSwatch<int> {
   const AntColor(super.primary, super.swatch);

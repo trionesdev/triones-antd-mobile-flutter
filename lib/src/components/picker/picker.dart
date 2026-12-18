@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 import 'package:trionesdev_antd_mobile/src/components/picker/picker_multi_view.dart';
 import 'package:trionesdev_antd_mobile/src/components/picker/picker_view.dart';
+import '../base/overlay.dart';
 
 class AntPicker {
   static Future<T?> show<T>({
@@ -81,15 +82,12 @@ Future<T?> showPicker<T>({
   bool round = true,
 }) {
   AntThemeData theme = AntTheme.of(context);
-  return showModalBottomSheet(
+  return showAntBottomSheet(
     context: context,
     isScrollControlled: isScrollControlled,
-    shape: RoundedRectangleBorder(
-      borderRadius:
-          (round
-              ? BorderRadius.circular(theme.borderRadius)
-              : BorderRadius.zero),
-    ),
+    borderRadius: round
+        ? BorderRadius.circular(theme.borderRadius)
+        : BorderRadius.zero,
     builder: (context) {
       return AntPickerView(
         itemHeight: itemHeight,
@@ -126,14 +124,11 @@ Future<T?> showMultiPicker<T>({
   bool round = true,
 }) {
   AntThemeData theme = AntTheme.of(context);
-  return showModalBottomSheet(
+  return showAntBottomSheet(
     context: context,
-    shape: RoundedRectangleBorder(
-      borderRadius:
-          (round
-              ? BorderRadius.circular(theme.borderRadius)
-              : BorderRadius.zero),
-    ),
+    borderRadius: round
+        ? BorderRadius.circular(theme.borderRadius)
+        : BorderRadius.zero,
     isScrollControlled: isScrollControlled,
     builder: (context) {
       return AntPickerMultiView(

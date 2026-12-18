@@ -1,7 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 
 import '../../../trionesdev_antd_mobile.dart';
+import '../base/surface.dart';
+
+const double _kToolbarHeight = 56;
 
 ///@component AppBar 顶部导航栏
 class AntAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -127,9 +130,10 @@ class AntAppBar extends StatelessWidget implements PreferredSizeWidget {
         backIcon ?? const Icon(AntIcons.leftOutline, size: 20);
 
     // 占满 AppBar leading 槽位，整块区域可点（不再只有 16x16 图标可点）
-    return Material(
-      type: MaterialType.transparency,
-      child: InkWell(
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
         onTap: () => _handleBack(context),
         child: Align(
           alignment: Alignment.centerLeft,
@@ -192,21 +196,72 @@ class AntAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     final AntThemeData themeData = AntTheme.of(context);
-    return AppBar(
-      leading: _leadingWidget(context),
-      leadingWidth: _leadingWidth,
-      automaticallyImplyLeading: false,
-      title: _titleWidget(context),
-      actions: actions,
-      bottom: bottom,
-      toolbarHeight: toolbarHeight ?? kToolbarHeight,
-      backgroundColor: backgroundColor ?? themeData.colorBgBase,
-      centerTitle: centerTitle,
-      flexibleSpace:
-          decoration != null ? Container(decoration: decoration) : null,
-      actionsPadding: const EdgeInsets.only(right: 8),
-      systemOverlayStyle:
-          systemUiOverlayStyle ?? themeData.appBarTheme.systemOverlayStyle,
+    final Color background = backgroundColor ?? themeData.colorBgBase;
+    final Widget? leadingWidget = _leadingWidget(context);
+    final Widget? titleWidget = _titleWidget(context);
+
+    final Widget toolbar = SizedBox(
+      height: toolbarHeight ?? _kToolbarHeight,
+      child: NavigationToolbar(
+        leading: leadingWidget == null
+            ? null
+            : ConstrainedBox(
+                constraints: BoxConstraints.tightFor(
+                  width: _leadingWidth ?? _kToolbarHeight,
+                ),
+                child: leadingWidget,
+              ),
+        middle: titleWidget == null
+            ? null
+            : DefaultTextStyle(
+                style: antDefaultTextStyle(
+                  themeData,
+                ).copyWith(fontSize: themeData.fontSizeLG),
+                softWrap: false,
+                overflow: TextOverflow.ellipsis,
+                child: Semantics(header: true, child: titleWidget),
+              ),
+        trailing: actions == null || actions!.isEmpty
+            ? null
+            : Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: actions!,
+                ),
+              ),
+        centerMiddle: centerTitle ?? true,
+      ),
+    );
+
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value:
+          systemUiOverlayStyle ??
+          themeData.appBarTheme.systemOverlayStyle ??
+          (background.computeLuminance() > 0.5
+              ? SystemUiOverlayStyle.dark
+              : SystemUiOverlayStyle.light),
+      child: ColoredBox(
+        color: background,
+        child: Stack(
+          children: [
+            if (decoration != null)
+              Positioned.fill(child: Container(decoration: decoration)),
+            AntSurface(
+              child: SafeArea(
+                bottom: false,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(child: toolbar),
+                    if (bottom != null) bottom!,
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -214,7 +269,7 @@ class AntAppBar extends StatelessWidget implements PreferredSizeWidget {
 class _PreferredAppBarSize extends Size {
   _PreferredAppBarSize(this.toolbarHeight, this.bottomHeight)
     : super.fromHeight(
-        (toolbarHeight ?? kToolbarHeight) + (bottomHeight ?? 0),
+        (toolbarHeight ?? _kToolbarHeight) + (bottomHeight ?? 0),
       );
 
   final double? toolbarHeight;

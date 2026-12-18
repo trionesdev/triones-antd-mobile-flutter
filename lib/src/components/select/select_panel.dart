@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
+import '../base/refresh.dart';
 
 class SelectPanel extends StatefulWidget {
   const SelectPanel({
@@ -175,10 +176,8 @@ class SelectPanelState extends State<SelectPanel> {
             ),
           ),
         Expanded(
-          child: RefreshIndicator(
-            notificationPredicate: (notification) {
-              return widget.onRefresh != null;
-            },
+          child: AntPullToRefresh(
+            enabled: widget.onRefresh != null,
             onRefresh: () async {
               await widget.onRefresh?.call();
             },

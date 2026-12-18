@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
+import '../base/palette.dart';
 
 
 class TabItem {
@@ -163,7 +164,7 @@ class _AntCascaderPickerViewState extends State<AntCascaderPickerView> {
         ),
         Container(
           decoration: BoxDecoration(
-            border: Border(bottom: BorderSide(color: Colors.grey, width: 0.5)),
+            border: Border(bottom: BorderSide(color: AntPalette.grey, width: 0.5)),
           ),
           padding: EdgeInsets.only(left: 16, right: 16),
           child: Row(

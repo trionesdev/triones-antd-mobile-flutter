@@ -1,7 +1,8 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
+import '../base/palette.dart';
+import '../base/widget_states.dart';
 
 typedef AntListItemBuilder<T> =
     Widget Function(BuildContext context, T item, int index)?;
@@ -9,7 +10,7 @@ typedef AntListItemBuilder<T> =
 class AntList<T> extends StatefulWidget {
   const AntList({
     super.key,
-    this.backgroundColor = Colors.white,
+    this.backgroundColor = AntPalette.white,
     this.decoration,
     this.padding,
     this.separator,
@@ -49,7 +50,7 @@ class AntList<T> extends StatefulWidget {
   State<StatefulWidget> createState() => _AntListState<T>();
 }
 
-class _AntListState<T> extends State<AntList<T>> with MaterialStateMixin {
+class _AntListState<T> extends State<AntList<T>> with AntWidgetStateMixin {
   ScrollController _scrollController = ScrollController();
 
   @override
@@ -115,7 +116,7 @@ class _AntListState<T> extends State<AntList<T>> with MaterialStateMixin {
                   )
                   : (widget.empty ??
                       Container(
-                        decoration: BoxDecoration(color: Colors.white),
+                        decoration: BoxDecoration(color: AntPalette.white),
                         child: Align(
                           alignment: Alignment(0.0, -0.8),
                           child: AntEmpty(),
@@ -161,7 +162,7 @@ class AntListItem extends StatefulWidget {
   State<StatefulWidget> createState() => _AntListItemState();
 }
 
-class _AntListItemState extends State<AntListItem> with MaterialStateMixin {
+class _AntListItemState extends State<AntListItem> with AntWidgetStateMixin {
   @override
   void initState() {
     super.initState();

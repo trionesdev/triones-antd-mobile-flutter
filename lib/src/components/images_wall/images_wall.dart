@@ -2,11 +2,12 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:trionesdev_antd_mobile/src/components/images_wall/images_preview.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 import 'package:uuid/uuid.dart';
+import '../base/palette.dart';
 
 class AntImagesWallItemStruct {
   AntImagesWallItemStruct({
@@ -497,7 +498,7 @@ class AntImageWallItem extends StatelessWidget {
           if (image.status == AntImageStatus.uploading)
             Positioned.fill(
               child: Container(
-                color: Colors.black26,
+                color: AntPalette.black26,
                 child: const Center(child: AntSpinLoading()),
               ),
             ),
@@ -505,7 +506,7 @@ class AntImageWallItem extends StatelessWidget {
             Positioned.fill(
               child: Container(
                 decoration: BoxDecoration(
-                  color: Colors.black26,
+                  color: AntPalette.black26,
                   border: Border.all(color: theme.colorError, width: 1),
                   borderRadius: radius,
                 ),
@@ -518,7 +519,7 @@ class AntImageWallItem extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(
-                            Icons.broken_image_outlined,
+                            AntIcons.pictureWrongOutline,
                             color: theme.colorError,
                             size: size,
                           ),
@@ -553,16 +554,16 @@ class AntImageWallItem extends StatelessWidget {
                 behavior: HitTestBehavior.opaque,
                 child: Container(
                   decoration: const BoxDecoration(
-                    color: Colors.black38,
+                    color: AntPalette.black38,
                     borderRadius: BorderRadius.only(
                       bottomLeft: Radius.circular(6),
                     ),
                   ),
                   padding: const EdgeInsets.all(4),
                   child: const Icon(
-                    Icons.close,
-                    color: Colors.white,
-                    size: 14,
+                    AntIcons.closeOutline,
+                    color: AntPalette.white,
+                    size: 12,
                   ),
                 ),
               ),

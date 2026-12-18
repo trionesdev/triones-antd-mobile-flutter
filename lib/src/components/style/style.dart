@@ -1,7 +1,8 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import 'style_property.dart';
+import '../base/palette.dart';
 
 @immutable
 class Style with Diagnosticable {
@@ -213,7 +214,7 @@ class Style with Diagnosticable {
                   borderBottom?.color ??
                   borderColor ??
                   border?.color ??
-                  Colors.transparent,
+                  AntPalette.transparent,
               width: borderBottomWidth ??
                   borderBottom?.width ??
                   borderWidth ??
@@ -230,7 +231,7 @@ class Style with Diagnosticable {
                   borderTop?.color ??
                   borderColor ??
                   border?.color ??
-                  Colors.transparent,
+                  AntPalette.transparent,
               width: borderTopWidth ??
                   borderTop?.width ??
                   borderWidth ??
@@ -247,7 +248,7 @@ class Style with Diagnosticable {
                   borderLeft?.color ??
                   borderColor ??
                   border?.color ??
-                  Colors.transparent,
+                  AntPalette.transparent,
               width: borderLeftWidth ??
                   borderLeft?.width ??
                   borderWidth ??
@@ -264,7 +265,7 @@ class Style with Diagnosticable {
                   borderRight?.color ??
                   borderColor ??
                   border?.color ??
-                  Colors.transparent,
+                  AntPalette.transparent,
               width: borderRightWidth ??
                   borderRight?.width ??
                   borderWidth ??

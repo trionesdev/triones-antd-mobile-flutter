@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
+import '../base/palette.dart';
 
 /// 分段控制器选项
 class AntSegmentedOption {
@@ -247,7 +248,7 @@ class _SegmentedItem extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 11),
       constraints: const BoxConstraints(minHeight: 28),
       decoration: BoxDecoration(
-        color: active ? theme.colorBgBase : Colors.transparent,
+        color: active ? theme.colorBgBase : AntPalette.transparent,
         borderRadius: BorderRadius.circular(theme.borderRadiusSM),
         boxShadow: active
             ? const [

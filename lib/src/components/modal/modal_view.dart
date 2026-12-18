@@ -1,5 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
+import '../base/overlay.dart';
+import '../base/palette.dart';
+import '../base/widget_states.dart';
 
 typedef OnClose = void Function();
 
@@ -30,13 +33,12 @@ class AntModalView extends StatefulWidget {
   State<StatefulWidget> createState() => _AntModalViewState();
 }
 
-class _AntModalViewState extends State<AntModalView> with MaterialStateMixin {
+class _AntModalViewState extends State<AntModalView> with AntWidgetStateMixin {
   @override
   Widget build(BuildContext context) {
     StateStyle stateStyle = _AntModalViewStyle();
     stateStyle = stateStyle.merge(widget.style);
-    return Dialog(
-      backgroundColor: Colors.transparent,
+    return AntDialogFrame(
       child: Stack(
         children: [
           Container(
@@ -82,7 +84,8 @@ class _AntModalViewState extends State<AntModalView> with MaterialStateMixin {
                     widget.onClose?.call();
                   },
                   child: Icon(
-                    Icons.close,
+                    AntIcons.closeOutline,
+                    size: 16,
                     color: Color(0xff9D9D9D),
                   ),
                 ))
@@ -96,7 +99,7 @@ class _AntModalViewStyle extends StateStyle {
   @override
   Style get style {
     return Style(
-        backgroundColor: Colors.white,
+        backgroundColor: AntPalette.white,
         borderRadius: 6,
         padding: StylePadding(top: 16, bottom: 8, left: 16, right: 8));
   }

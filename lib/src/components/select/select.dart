@@ -1,7 +1,10 @@
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
+import '../base/overlay.dart';
+import '../page/page.dart';
+import '../base/palette.dart';
 
 /// @component AntSelect 列表选择器
 class AntSelect extends StatefulWidget {
@@ -289,7 +292,7 @@ class AntSelectState extends State<AntSelect> {
         if (widget.pickerMode == AntSelectPickerMode.page) {
           picker = Navigator.push(
             context,
-            MaterialPageRoute(
+            AntPageRoute(
               fullscreenDialog: true, // 关键参数
               builder:
                   (context) =>
@@ -355,7 +358,7 @@ class AntSelectState extends State<AntSelect> {
             ),
           );
         } else {
-          picker = showModalBottomSheet(
+          picker = showAntBottomSheet(
             context: context,
             enableDrag: false,
             isScrollControlled: true,
@@ -375,7 +378,7 @@ class AntSelectState extends State<AntSelect> {
                         ),
                         decoration: BoxDecoration(
                           border: Border(
-                            bottom: BorderSide(color: Colors.grey, width: 0.5),
+                            bottom: BorderSide(color: AntPalette.grey, width: 0.5),
                           ),
                         ),
                         child: Row(

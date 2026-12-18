@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../base/palette.dart';
+import '../../icons/icons.dart';
 
 class AntRate extends StatefulWidget {
   const AntRate({super.key,
@@ -321,8 +323,8 @@ class _DefaultFullIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Icon(
-      Icons.star,
-      color: Colors.yellow,
+      AntIcons.starFill,
+      color: AntPalette.yellow,
       size: iconSize,
     );
   }
@@ -375,8 +377,8 @@ class _DefaultEmptyIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Icon(
-      Icons.star,
-      color: Colors.grey,
+      AntIcons.starFill,
+      color: AntPalette.grey,
       size: iconSize,
     );
   }

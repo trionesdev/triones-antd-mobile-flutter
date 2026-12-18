@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../popup/popup.dart';
 import 'date_picker_view.dart';
+import '../base/overlay.dart';
 
 class DatePicker {
   static Future<T?> showD<T>({
@@ -97,7 +98,7 @@ Future<T?> showAntDatePicker<T>({
   /// @default null
   DateTime? maxDate,
 }) {
-  return showModalBottomSheet(
+  return showAntBottomSheet(
     context: context,
     builder: (context) {
       return SafeArea(

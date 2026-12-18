@@ -1,5 +1,5 @@
 import 'package:antd_flutter_example/demo_block.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 
 class InputPage extends StatefulWidget {
@@ -107,7 +107,7 @@ class _InputPageState extends State<InputPage> {
                       style: Style(
                         borderRadius: 0,
                         borderBottom: StyleBorder(
-                          color: Colors.blue,
+                          color: AntColors.blue,
                           width: 2,
                           style: BorderStyle.solid,
                         ),
@@ -117,12 +117,12 @@ class _InputPageState extends State<InputPage> {
                   ),
                   AntInput(
                     decoration: BoxDecoration(
-                      border: Border.all(color: Colors.black),
+                      border: Border.all(color: AntColors.black),
                     ),
                     padding: EdgeInsets.symmetric(horizontal: 4),
                     placeholder: "请输入内容",
                     size: AntSize.large,
-                    suffix: Icon(Icons.add),
+                    suffix: Icon(AntIcons.addOutline),
                     // height: 24,
                   ),
                 ],

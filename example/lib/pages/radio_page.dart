@@ -1,5 +1,5 @@
 import 'package:antd_flutter_example/demo_block.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 
 class RadioPage extends StatefulWidget {
@@ -72,14 +72,14 @@ class _RadioPageState extends State<RadioPage> {
                     AntRadio(
                         block: true,
                         label: Container(
-                          color: Colors.grey,
+                          color: AntColors.grey,
                           child: Text(
                             "块级元素",
                           ),
                         )),
                     AntRadio(
                       label: Container(
-                        color: Colors.grey,
+                        color: AntColors.grey,
                         child: Text(
                           "非块级元素",
                         ),

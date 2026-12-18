@@ -1,5 +1,5 @@
 import 'package:antd_flutter_example/demo_block.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 
@@ -34,7 +34,7 @@ class _TagPageState extends State<TagPage> {
                   ),
                   AntTag(
                     closeable: true,
-                    closeIcon: Icon(Icons.cancel_outlined),
+                    closeIcon: Icon(AntIcons.closeCircleOutline),
                     child: Text("Default"),
                   ),
                 ],
@@ -84,7 +84,7 @@ class _TagPageState extends State<TagPage> {
                     child: Text("Tag1"),
                   ),
                   AntTag(
-                    color: Colors.red,
+                    color: AntColors.red,
                     child: Text("Tag1"),
                   ),
                 ],
@@ -99,7 +99,7 @@ class _TagPageState extends State<TagPage> {
                   AntTag(
                     style: StateStyle(
                       style: Style(
-                          color: Colors.white,
+                          color: AntColors.white,
                           backgroundColor: Color(0xff6c2121),
                           border: StyleBorder(),
                           borderRadius: 0),

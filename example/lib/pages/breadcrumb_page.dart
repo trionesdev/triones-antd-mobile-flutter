@@ -1,5 +1,5 @@
 import 'package:antd_flutter_example/demo_block.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 
@@ -44,7 +44,7 @@ class _BreadcrumbPageState extends State<BreadcrumbPage> {
                 constraints: const BoxConstraints(maxWidth: 200),
                 child: AntBreadcrumb(
                   items: _breadcrumbs, separator: const Text('>>'),itemRender: (item,index) {
-                  return Text(item.title??'',style: TextStyle(fontSize: 20,color: Colors.blueAccent),);
+                  return Text(item.title??'',style: TextStyle(fontSize: 20,color: AntColors.geekblue),);
                 },),
               ),
             ),

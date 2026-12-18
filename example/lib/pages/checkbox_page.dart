@@ -1,5 +1,5 @@
 import 'package:antd_flutter_example/demo_block.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 
 class CheckboxPage extends StatefulWidget {
@@ -71,7 +71,7 @@ class _CheckboxPageState extends State<CheckboxPage> {
                           block: true,
                           label: Container(
 
-                            color: Colors.grey,
+                            color: AntColors.grey,
                             child: Text(
                               "块级元素",
                             ),
@@ -79,7 +79,7 @@ class _CheckboxPageState extends State<CheckboxPage> {
                     ),
                     AntCheckbox(
                       label: Container(
-                        color: Colors.grey,
+                        color: AntColors.grey,
                         child: Text(
                           "非块级元素",
                         ),

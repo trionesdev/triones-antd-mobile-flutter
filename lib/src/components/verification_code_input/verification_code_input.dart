@@ -1,8 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
+import '../base/palette.dart';
 
 typedef OnIntervalRender = Widget Function(int seconds);
 
@@ -165,7 +166,7 @@ class _VerificationCodeInputState extends State<AntVerificationCodeInput> {
       if (widget.onIntervalRender != null) {
         return widget.onIntervalRender!(_intervalSeconds);
       }
-      return Text("${_intervalSeconds}s", style: TextStyle(color: Colors.grey));
+      return Text("${_intervalSeconds}s", style: TextStyle(color: AntPalette.grey));
     }
     return Text(_isResend ? widget.resendText! : widget.sendText!, style: widget.textStyle,);
   }

@@ -45,7 +45,6 @@ import 'package:antd_flutter_example/pages/timeline_page.dart';
 import 'package:antd_flutter_example/pages/toast_page.dart';
 import 'package:antd_flutter_example/pages/upload_page.dart';
 import 'package:antd_flutter_example/pages/verification_code_input_page.dart';
-import 'package:flutter/material.dart' as material;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
@@ -69,16 +68,14 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return AntApp(
       title: 'Flutter Demo',
-      locale: material.Locale('zh'),
+      locale: Locale('zh'),
       localizationsDelegates: [
         AntdLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
       ],
-      supportedLocales: [material.Locale('zh'), material.Locale('en')],
+      supportedLocales: [Locale('zh'), Locale('en')],
       theme: AntThemeData(
-        // colorPrimary: material.Colors.amber,
+        // colorPrimary: AntColors.gold,
       ),
       routes: {
         '/scaffold': (context) => ScaffoldPage(),
@@ -158,18 +155,11 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
-    });
-  }
+  static const StateStyle _itemStyle = StateStyle(
+    style: Style(
+      padding: StylePadding(left: 16, right: 16, top: 16, bottom: 16),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -180,327 +170,376 @@ class _MyHomePageState extends State<MyHomePage> {
     // fast, so that you can just rebuild anything that needs updating rather
     // than having to individually change instances of widgets.
     return SafeArea(
-      child: material.Scaffold(
-        backgroundColor: material.Colors.white,
-        appBar: material.AppBar(
-          backgroundColor: material.Colors.white,
-          title: Text(widget.title),
-        ),
+      child: AntScaffold(
+        appBar: AntAppBar(showBack: false, titleText: widget.title),
         body: ListView(
           children: [
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Scaffold 脚手架'),
               onTap: () {
                 Navigator.pushNamed(context, '/scaffold');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Avatar 头像'),
               onTap: () {
                 Navigator.pushNamed(context, '/avatar');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Button 按钮'),
               onTap: () {
                 Navigator.pushNamed(context, '/button');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('CalendarDatetimePickerCell 日历时间选择单元格'),
               onTap: () {
                 Navigator.pushNamed(context, '/calendar-datetime-picker-cell');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Input 输入框'),
               onTap: () {
                 Navigator.pushNamed(context, '/input');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Form 表单'),
               onTap: () {
                 Navigator.pushNamed(context, '/form');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('AppBar 导航栏'),
               onTap: () {
                 Navigator.pushNamed(context, '/app-bar');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Grid 栅格'),
               onTap: () {
                 Navigator.pushNamed(context, '/grid');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('TabBar 标签栏'),
               onTap: () {
                 Navigator.pushNamed(context, '/tab-bar');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('List 列表'),
               onTap: () {
                 Navigator.pushNamed(context, '/list');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Space 间距'),
               onTap: () {
                 Navigator.pushNamed(context, '/space');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('SearchBar 搜索栏'),
               onTap: () {
                 Navigator.pushNamed(context, '/search-bar');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Select 列表选择器'),
               onTap: () {
                 Navigator.pushNamed(context, '/select');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Tag 标签'),
               onTap: () {
                 Navigator.pushNamed(context, '/tag');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Popup 弹框'),
               onTap: () {
                 Navigator.pushNamed(context, '/popup');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Picker 选择器'),
               onTap: () {
                 Navigator.pushNamed(context, '/picker');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('CascasderPicker 级联选择器'),
               onTap: () {
                 Navigator.pushNamed(context, '/cascader-picker');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Cell 单元格'),
               onTap: () {
                 Navigator.pushNamed(context, '/cell');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('CalendarPickerCell 日历选择器单元格'),
               onTap: () {
                 Navigator.pushNamed(context, '/calendar-picker-cell');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('CalendarPicker 日历选择器'),
               onTap: () {
                 Navigator.pushNamed(context, '/calendar-picker');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Calendar 日历'),
               onTap: () {
                 Navigator.pushNamed(context, '/calendar');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Card 卡片'),
               onTap: () {
                 Navigator.pushNamed(context, '/card');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('CalendarDatetimePicker 日历时间选择器'),
               onTap: () {
                 Navigator.pushNamed(context, '/calendar-datetime-picker');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Modal 模态框'),
               onTap: () {
                 Navigator.pushNamed(context, '/modal');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Toast 轻提示'),
               onTap: () {
                 Navigator.pushNamed(context, '/toast');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Divider 分割线'),
               onTap: () {
                 Navigator.pushNamed(context, '/divider');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Alert 告警提示'),
               onTap: () {
                 Navigator.pushNamed(context, '/alert');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Steps 步骤条'),
               onTap: () {
                 Navigator.pushNamed(context, '/steps');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Switch 开关'),
               onTap: () {
                 Navigator.pushNamed(context, '/switch');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Segmented 分段控制器'),
               onTap: () {
                 Navigator.pushNamed(context, '/segmented');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Mask 背景蒙层'),
               onTap: () {
                 Navigator.pushNamed(context, '/mask');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Badge 徽标'),
               onTap: () {
                 Navigator.pushNamed(context, '/badge');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Upload 上传'),
               onTap: () {
                 Navigator.pushNamed(context, '/upload');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('ImagesWall 图片墙'),
               onTap: () {
                 Navigator.pushNamed(context, '/images-wall');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('ActionSheet 操作面板'),
               onTap: () {
                 Navigator.pushNamed(context, '/action-sheet');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Timeline 时间轴'),
               onTap: () {
                 Navigator.pushNamed(context, '/timeline');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Empty 空状态'),
               onTap: () {
                 Navigator.pushNamed(context, '/empty');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Breadcrumb 面包屑'),
               onTap: () {
                 Navigator.pushNamed(context, '/breadcrumb');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('TabBar 导航栏'),
               onTap: () {
                 Navigator.pushNamed(context, '/tab-bar');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Tabs 标签页'),
               onTap: () {
                 Navigator.pushNamed(context, '/tabs');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Progress 进度条'),
               onTap: () {
                 Navigator.pushNamed(context, '/progress');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Radio 单选框'),
               onTap: () {
                 Navigator.pushNamed(context, '/radio');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Checkbox 复选框'),
               onTap: () {
                 Navigator.pushNamed(context, '/checkbox');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Dialog 对话框'),
               onTap: () {
                 Navigator.pushNamed(context, '/dialog');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Rate 评分'),
               onTap: () {
                 Navigator.pushNamed(context, '/rate');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('InputNumber 数字输入框'),
               onTap: () {
                 Navigator.pushNamed(context, '/input-number');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Stepper 步进器'),
               onTap: () {
                 Navigator.pushNamed(context, '/stepper');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('TextArea 文本域'),
               onTap: () {
                 Navigator.pushNamed(context, '/text-area');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Image 图片'),
               onTap: () {
                 Navigator.pushNamed(context, '/image');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('Collapse 折叠面板'),
               onTap: () {
                 Navigator.pushNamed(context, '/collapse');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('DatePickerCell 日期选择器单元格'),
               onTap: () {
                 Navigator.pushNamed(context, '/date-picker-cell');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('DatePicker 日期选择器'),
               onTap: () {
                 Navigator.pushNamed(context, '/date-picker');
               },
             ),
-            material.ListTile(
+            AntListItem(
+              style: _itemStyle,
               title: Text('VerificationCodeInput 验证码输入框'),
               onTap: () {
                 Navigator.pushNamed(context, '/verification-code-input');

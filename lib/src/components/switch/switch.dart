@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/src/components/theme/theme.dart';
 
 import '../../../trionesdev_antd_mobile.dart';
+import '../base/palette.dart';
 
 enum AntSwitchSize { small, middle, large }
 
@@ -123,7 +123,7 @@ class _AntSwitchState extends State<AntSwitch>
                 height: height - 2 * padding,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Colors.white,
+                  color: AntPalette.white,
                 ),
               ),
             ),
@@ -131,7 +131,7 @@ class _AntSwitchState extends State<AntSwitch>
             //   duration: Duration(milliseconds: 100),
             //   left: _checked?0:null,
             //   right: _checked?null:0,
-            //   child: Container(child: Icon(Icons.add_circle,color: Colors.white,size: 12),),
+            //   child: Container(child: Icon(Icons.add_circle,color: AntPalette.white,size: 12),),
             // )
           ],
         ),

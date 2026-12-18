@@ -1,5 +1,5 @@
 import 'package:antd_flutter_example/demo_block.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 
 class ButtonPage extends StatefulWidget {
@@ -252,7 +252,7 @@ class _ButtonPageState extends State<ButtonPage> {
                     AntButton(
                       size: AntSize.large,
                       color: Color(0xffEB2F96),
-                      icon: Icon(Icons.add),
+                      icon: Icon(AntIcons.addOutline),
                       onPressed: () {
                         print('ElevatedButton');
                       },
@@ -261,7 +261,7 @@ class _ButtonPageState extends State<ButtonPage> {
                       shape: AntButtonShape.circle,
                       size: AntSize.large,
                       color: Color(0xffEB2F96),
-                      icon: Icon(Icons.add),
+                      icon: Icon(AntIcons.addOutline),
                       onPressed: () {
                         print('ElevatedButton');
                       },
@@ -275,7 +275,7 @@ class _ButtonPageState extends State<ButtonPage> {
                     ),
                     AntButton(
                       text: 'Middle',
-                      icon: Icon(Icons.add),
+                      icon: Icon(AntIcons.addOutline),
                       color: Color(0xffEB2F96),
                       onPressed: () {
                         print('ElevatedButton');
@@ -283,7 +283,7 @@ class _ButtonPageState extends State<ButtonPage> {
                     ),
                     AntButton(
                       color: Color(0xffEB2F96),
-                      icon: Icon(Icons.add),
+                      icon: Icon(AntIcons.addOutline),
                       onPressed: () {
                         print('ElevatedButton');
                       },
@@ -291,7 +291,7 @@ class _ButtonPageState extends State<ButtonPage> {
                     AntButton(
                       color: Color(0xffEB2F96),
                       shape: AntButtonShape.circle,
-                      icon: Icon(Icons.add),
+                      icon: Icon(AntIcons.addOutline),
                       onPressed: () {
                         print('ElevatedButton');
                       },
@@ -307,7 +307,7 @@ class _ButtonPageState extends State<ButtonPage> {
                     AntButton(
                       size: AntSize.small,
                       color: Color(0xffEB2F96),
-                      icon: Icon(Icons.add),
+                      icon: Icon(AntIcons.addOutline),
                       onPressed: () {
                         print('ElevatedButton');
                       },
@@ -316,7 +316,7 @@ class _ButtonPageState extends State<ButtonPage> {
                       size: AntSize.small,
                       shape: AntButtonShape.circle,
                       color: Color(0xffEB2F96),
-                      icon: Icon(Icons.add),
+                      icon: Icon(AntIcons.addOutline),
                       onPressed: () {
                         print('ElevatedButton');
                       },
@@ -334,14 +334,14 @@ class _ButtonPageState extends State<ButtonPage> {
                 Wrap(spacing: 4, runSpacing: 4, children: [
                   AntButton(
                     shape: AntButtonShape.circle,
-                    icon: Icon(Icons.add),
+                    icon: Icon(AntIcons.addOutline),
                     onPressed: () {
                       print('ElevatedButton');
                     },
                   ),
                   AntButton(
                     shape: AntButtonShape.round,
-                    icon: Icon(Icons.add),
+                    icon: Icon(AntIcons.addOutline),
                   )
                 ]),
                 Wrap(
@@ -359,7 +359,7 @@ class _ButtonPageState extends State<ButtonPage> {
                     AntButton(
                       shape: AntButtonShape.round,
                       color: Color(0xffEB2F96),
-                      icon: Icon(Icons.add),
+                      icon: Icon(AntIcons.addOutline),
                       onPressed: () {
                         print('ElevatedButton');
                       },
@@ -368,7 +368,7 @@ class _ButtonPageState extends State<ButtonPage> {
                       shape: AntButtonShape.circle,
                       size: AntSize.small,
                       color: Color(0xffEB2F96),
-                      icon: Icon(Icons.add),
+                      icon: Icon(AntIcons.addOutline),
                       onPressed: () {
                         print('ElevatedButton');
                       },
@@ -377,7 +377,7 @@ class _ButtonPageState extends State<ButtonPage> {
                       shape: AntButtonShape.circle,
                       size: AntSize.medium,
                       color: Color(0xffEB2F96),
-                      icon: Icon(Icons.add),
+                      icon: Icon(AntIcons.addOutline),
                       onPressed: () {
                         print('ElevatedButton');
                       },
@@ -386,14 +386,14 @@ class _ButtonPageState extends State<ButtonPage> {
                       shape: AntButtonShape.circle,
                       size: AntSize.large,
                       color: Color(0xffEB2F96),
-                      icon: Icon(Icons.add),
+                      icon: Icon(AntIcons.addOutline),
                       onPressed: () {
                         print('ElevatedButton');
                       },
                     ),
                     AntButton(
                       text: 'Middle',
-                      icon: Icon(Icons.add),
+                      icon: Icon(AntIcons.addOutline),
                       shape: AntButtonShape.circle,
                       color: Color(0xffEB2F96),
                       onPressed: () {
@@ -413,7 +413,7 @@ class _ButtonPageState extends State<ButtonPage> {
                 children: [
                   AntButton(
                     style: StateStyle(
-                      style: Style(borderColor: Colors.amber)
+                      style: Style(borderColor: AntColors.gold)
                     ),
                     text: "Button",
                   )

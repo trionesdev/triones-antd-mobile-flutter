@@ -1,5 +1,5 @@
 import 'package:antd_flutter_example/demo_block.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 
 class ListPage extends StatefulWidget {
@@ -38,12 +38,12 @@ class _ListPageState extends State<ListPage> {
                         style: StateStyle(
                             style: const Style(
                                 borderBottom: StyleBorder(
-                                    color: Colors.black,
+                                    color: AntColors.black,
                                     width: 1,
                                     style: BorderStyle.solid))),
-                        icon: const Icon(Icons.person),
+                        icon: const Icon(AntIcons.userOutline),
                         title: Text(item["name"]),
-                        extra: Icon(Icons.chevron_right_outlined),
+                        extra: Icon(AntIcons.rightOutline),
                       );
                     },
                   ),

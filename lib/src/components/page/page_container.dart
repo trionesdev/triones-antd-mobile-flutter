@@ -1,12 +1,16 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../base/palette.dart';
+import '../scaffold/scaffold.dart';
 
 class AntPageContainer extends StatefulWidget {
-  const AntPageContainer(
-      {super.key,
-      this.appBar,
-      this.body,
-      this.bottomNavigationBar,
-      this.backgroundColor = Colors.white});
+  const AntPageContainer({
+    super.key,
+    this.appBar,
+    this.body,
+    this.bottomNavigationBar,
+    this.backgroundColor = AntPalette.white,
+  });
 
   final PreferredSizeWidget? appBar;
   final Widget? body;
@@ -20,7 +24,7 @@ class AntPageContainer extends StatefulWidget {
 class _AntPageContainerState extends State<AntPageContainer> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AntScaffold(
       appBar: widget.appBar,
       body: widget.body,
       bottomNavigationBar: widget.bottomNavigationBar,

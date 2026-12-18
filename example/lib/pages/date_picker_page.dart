@@ -1,5 +1,5 @@
 import 'package:antd_flutter_example/demo_block.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 
 class DatePickerPage extends StatefulWidget {
@@ -13,7 +13,7 @@ class _DatePickerPageState extends State<DatePickerPage> {
   @override
   Widget build(BuildContext context) {
     return AntScaffold(
-      appBar: AppBar(title: const Text('DatePicker')),
+      appBar: AntAppBar(title: const Text('DatePicker')),
       body: SingleChildScrollView(
         child: Column(
           children: [

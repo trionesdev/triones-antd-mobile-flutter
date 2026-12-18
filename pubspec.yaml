@@ -5,7 +5,7 @@ homepage: https://github.com/trionesdev/triones-antd-mobile-flutter
 
 environment:
   sdk: ^3.7.0
-  flutter: ">=1.17.0"
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
@@ -14,7 +14,6 @@ dependencies:
     sdk: flutter
   intl: ^0.20.2
   image_picker: ^1.2.0
-  photo_view: ^0.15.0
   flutter_svg: ^2.2.1
   collection: ^1.19.1
   uuid: ^4.5.1
@@ -29,7 +28,9 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
-  generate: true
+  # lib/src/l10n 手动维护：gen-l10n 生成的代码会引用 Material，重新生成后需
+  # 把 GlobalMaterialLocalizations.delegates 改回 GlobalWidgetsLocalizations.delegate。
+  generate: false
   assets:
     #    - assets/fonts/iconfont.json
     - assets/images/empty.svg

@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
+import '../base/palette.dart';
 
 class AntMaskRoute<T> extends PopupRoute<T> {
   AntMaskRoute({
@@ -13,7 +14,7 @@ class AntMaskRoute<T> extends PopupRoute<T> {
   final bool? clickMaskClose;
 
   @override
-  Color? get barrierColor => Colors.black38;
+  Color? get barrierColor => AntPalette.black38;
 
   @override
   bool get barrierDismissible => true;
@@ -28,7 +29,7 @@ class AntMaskRoute<T> extends PopupRoute<T> {
   Widget buildPage(BuildContext context, Animation<double> animation,
       Animation<double> secondaryAnimation) {
     return Ant(
-      color: Colors.transparent,
+      color: AntPalette.transparent,
       child: GestureDetector(
         onTap: () {
           if (clickMaskClose == true) {
@@ -39,7 +40,7 @@ class AntMaskRoute<T> extends PopupRoute<T> {
         child: Container(
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: Colors.transparent,
+            color: AntPalette.transparent,
           ),
           child: child,
         ),

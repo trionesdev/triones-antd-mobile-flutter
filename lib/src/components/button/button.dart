@@ -1,8 +1,10 @@
 library;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/src/components/constants.dart';
 import '../../../trionesdev_antd_mobile.dart';
+import '../base/palette.dart';
+import '../base/widget_states.dart';
 
 enum AntButtonType { primary, text, link }
 
@@ -90,251 +92,243 @@ class AntButton extends StatefulWidget {
   State<AntButton> createState() => _ButtonState();
 }
 
-class _ButtonState extends State<AntButton> with MaterialStateMixin {
-  bool get _isDisabled =>
-      widget.disabled == true || widget.onPressed == null;
+class _ButtonState extends State<AntButton> with AntWidgetStateMixin {
+  /// 按下、悬停、键盘聚焦时叠加在背景上的蒙层
+  static const Color _pressedOverlay = Color(0x1F000000);
+  static const Color _hoveredOverlay = Color(0x0A000000);
 
-  double get _height {
-    switch (widget.size) {
-      case AntSize.large:
-        return sizeLg;
-      case AntSize.medium:
-        return sizeMd;
-      case AntSize.small:
-        return sizeSm;
-    }
-  }
+  late final Map<Type, Action<Intent>> _actions = <Type, Action<Intent>>{
+    ActivateIntent: CallbackAction<ActivateIntent>(
+      onInvoke: (_) => _handleTap(),
+    ),
+    ButtonActivateIntent: CallbackAction<ButtonActivateIntent>(
+      onInvoke: (_) => _handleTap(),
+    ),
+  };
+
+  bool get _isDisabled => widget.disabled == true || widget.onPressed == null;
+
+  bool get _isIconOnly => widget.text == null && widget.child == null;
+
+  double get _height => switch (widget.size) {
+    AntSize.large => sizeLg,
+    AntSize.medium => sizeMd,
+    AntSize.small => sizeSm,
+  };
+
+  /// 图标默认尺寸；[Icon] 自身指定的 size 优先。
+  double get _iconSize => switch (widget.size) {
+    AntSize.large => 18,
+    AntSize.medium => 16,
+    AntSize.small => 14,
+  };
+
+  double get _horizontalPadding => switch (widget.size) {
+    AntSize.large => 24,
+    AntSize.medium => 18,
+    AntSize.small => 12,
+  };
 
   double? get _width {
     if (widget.shape != AntButtonShape.circle && widget.block == true) {
       return double.infinity;
     }
-    if (widget.text == null && widget.child == null) {
-      return _height;
-    }
-    return null;
+    return _isIconOnly ? _height : null;
   }
 
-  BorderSide? _borderSide(Style? style, AntThemeData theme) {
-    if (widget.variant == AntButtonVariant.outlined ||
-        (widget.variant == null && widget.type == null)) {
-      return BorderSide(
-        color: style?.borderColor ?? theme.colorBorder,
-        width: style?.borderWidth ?? 1,
-      );
+  /// 实际呈现的变体：显式 [AntButton.variant] 优先，否则由 [AntButton.type] 推断。
+  AntButtonVariant get _variant =>
+      widget.variant ??
+      switch (widget.type) {
+        AntButtonType.primary => AntButtonVariant.solid,
+        AntButtonType.text => AntButtonVariant.text,
+        AntButtonType.link => AntButtonVariant.link,
+        null => AntButtonVariant.outlined,
+      };
+
+  void _handleTap() {
+    if (!_isDisabled) {
+      widget.onPressed!();
     }
-    return null;
   }
 
-  ShapeBorder _shapeBorder(Style? style, AntThemeData theme) {
-    final BorderSide side = _borderSide(style, theme) ?? BorderSide.none;
+  @override
+  void didUpdateWidget(AntButton oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // 禁用后收不到抬起 / 移出事件，需主动清除交互状态
+    if (_isDisabled) {
+      materialStates.remove(WidgetState.pressed);
+    }
+  }
+
+  Style _defaultStyle(AntThemeData theme) {
+    // 显式 color > danger 错误色
+    final Color? tint =
+        widget.color ?? (widget.danger == true ? theme.colorError : null);
+    final Color accent = tint ?? theme.colorPrimary;
+    final AntButtonVariant variant = _variant;
+
+    return Style(
+      color:
+          variant == AntButtonVariant.solid
+              ? AntPalette.white
+              : tint ??
+                  (widget.type == AntButtonType.primary
+                      ? theme.colorPrimary
+                      : AntPalette.black),
+      backgroundColor: switch (variant) {
+        AntButtonVariant.solid => accent,
+        AntButtonVariant.filled => accent.withValues(alpha: 0.08),
+        _ => AntPalette.transparent,
+      },
+      borderColor: tint ?? theme.colorBorder,
+      borderRadius:
+          widget.shape == AntButtonShape.circle ? 180 : theme.borderRadius,
+      padding: StylePadding.symmetric(
+        horizontal: widget.icon != null && _isIconOnly ? 0 : _horizontalPadding,
+      ),
+    );
+  }
+
+  /// 默认样式 → 自定义样式 → 各交互状态（先叠默认蒙层，再应用自定义状态样式）。
+  Style _resolveStyle(AntThemeData theme) {
+    final StateStyle? custom = widget.style;
+    Style style = _defaultStyle(theme).merge(custom?.style);
+
+    void apply(WidgetState state, Color overlay, Style? override) {
+      if (!materialStates.contains(state)) {
+        return;
+      }
+      style = style
+          .merge(
+            Style(
+              backgroundColor: Color.alphaBlend(
+                overlay,
+                style.backgroundColor ?? AntPalette.transparent,
+              ),
+            ),
+          )
+          .merge(override);
+    }
+
+    apply(WidgetState.hovered, _hoveredOverlay, custom?.hovered);
+    apply(WidgetState.focused, _pressedOverlay, custom?.focused);
+    apply(WidgetState.pressed, _pressedOverlay, custom?.pressed);
+    return style;
+  }
+
+  ShapeBorder _shapeBorder(Style style) {
+    final BorderSide side =
+        _variant == AntButtonVariant.outlined
+            ? BorderSide(
+              color: style.borderColor!,
+              width: style.borderWidth ?? 1,
+            )
+            : BorderSide.none;
     if (widget.shape == AntButtonShape.circle && widget.text == null) {
       return CircleBorder(side: side);
     }
     return RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(
-        style?.borderRadius ?? theme.borderRadius,
-      ),
+      borderRadius: BorderRadius.circular(style.borderRadius!),
       side: side,
     );
   }
 
-  Widget _content(Style? style) {
+  Widget? _label(Style style) {
     if (widget.child != null) {
-      return widget.child!;
+      return widget.child;
     }
-    if (widget.text != null) {
-      return Text(
-        widget.text!,
-        style: TextStyle(
-          color: style?.color,
-          fontSize: style?.fontSize,
-        ).merge(widget.textStyle),
-      );
+    if (widget.text == null) {
+      return null;
     }
-    return const SizedBox.shrink();
+    return Text(
+      widget.text!,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: TextStyle(
+        color: style.color,
+        fontSize: style.fontSize,
+      ).merge(widget.textStyle),
+    );
+  }
+
+  Widget _content(Style style) {
+    final Widget? label = _label(style);
+    return DefaultTextStyle.merge(
+      style: TextStyle(
+        color: style.color,
+        fontSize: 14,
+        fontWeight: FontWeight.w500,
+      ),
+      child: IconTheme.merge(
+        data: IconThemeData(color: style.color, size: _iconSize),
+        child: Row(
+          spacing: 4,
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (widget.icon != null) widget.icon!,
+            if (label != null) Flexible(child: label),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final AntThemeData theme = AntTheme.of(context);
-    final StateStyle stateStyle =
-        _AntButtonStyle(widget, context).merge(widget.style);
-    final Style? style = stateStyle.resolve(materialStates);
+    final Style style = _resolveStyle(AntTheme.of(context));
+    final bool enabled = !_isDisabled;
 
-    Widget button = MaterialButton(
-      onPressed: _isDisabled ? null : widget.onPressed,
-      shape: _shapeBorder(style, theme),
-      minWidth: 0,
+    // 边框只做装饰、不占内容空间（Container 会把边框宽度算进内边距）
+    Widget button = SizedBox(
+      width: _width,
       height: _height,
-      elevation: 0,
-      highlightElevation: 0,
-      disabledElevation: 0,
-      padding: style?.computedPadding,
-      color: style?.backgroundColor,
-      disabledColor: style?.backgroundColor,
-      child: Row(
-        spacing: 4,
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          if (widget.icon != null) widget.icon!,
-          if (widget.child != null || widget.text != null) _content(style),
-        ],
+      child: DecoratedBox(
+        decoration: ShapeDecoration(
+          color: style.backgroundColor,
+          shape: _shapeBorder(style),
+        ),
+        child: Padding(
+          padding: style.computedPadding,
+          child: Center(widthFactor: 1, child: _content(style)),
+        ),
       ),
     );
 
-    if (_isDisabled) {
+    if (!enabled) {
       button = Opacity(opacity: 0.4, child: button);
     }
 
-    return Listener(
-      behavior: HitTestBehavior.translucent,
-      onPointerDown: _isDisabled
-          ? null
-          : (_) {
-              setMaterialState(WidgetState.pressed, true);
-            },
-      onPointerUp: _isDisabled
-          ? null
-          : (_) {
-              setMaterialState(WidgetState.pressed, false);
-            },
-      onPointerCancel: _isDisabled
-          ? null
-          : (_) {
-              setMaterialState(WidgetState.pressed, false);
-            },
-      child: SizedBox(
-        width: _width,
-        height: _height,
-        child: button,
+    return Semantics(
+      button: true,
+      enabled: enabled,
+      child: FocusableActionDetector(
+        enabled: enabled,
+        actions: _actions,
+        mouseCursor: enabled ? SystemMouseCursors.click : MouseCursor.defer,
+        onShowHoverHighlight:
+            (value) => setMaterialState(WidgetState.hovered, value),
+        onShowFocusHighlight:
+            (value) => setMaterialState(WidgetState.focused, value),
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: enabled ? widget.onPressed : null,
+          onTapDown:
+              enabled
+                  ? (_) => setMaterialState(WidgetState.pressed, true)
+                  : null,
+          onTapUp:
+              enabled
+                  ? (_) => setMaterialState(WidgetState.pressed, false)
+                  : null,
+          onTapCancel:
+              enabled
+                  ? () => setMaterialState(WidgetState.pressed, false)
+                  : null,
+          child: button,
+        ),
       ),
     );
-  }
-}
-
-class _AntButtonStyle extends StateStyle {
-  const _AntButtonStyle(this.button, this.context);
-
-  final BuildContext context;
-  final AntButton button;
-
-  AntThemeData get _theme => AntTheme.of(context);
-
-  bool get isIconButton =>
-      button.icon != null && button.text == null && button.child == null;
-
-  /// 显式 color > danger 错误色 > null
-  Color? get effectiveColor {
-    if (button.color != null) {
-      return button.color;
-    }
-    if (button.danger == true) {
-      return _theme.colorError;
-    }
-    return null;
-  }
-
-  Color? get buttonTextColor {
-    if (button.type == AntButtonType.primary ||
-        button.variant == AntButtonVariant.solid) {
-      return Colors.white;
-    }
-    if (effectiveColor != null) {
-      return effectiveColor;
-    }
-    return Colors.black;
-  }
-
-  StylePadding? get padding {
-    if (isIconButton) {
-      return StylePadding();
-    }
-    switch (button.size) {
-      case AntSize.small:
-        return StylePadding(left: 12, right: 12);
-      case AntSize.medium:
-        return StylePadding(left: 18, right: 18);
-      case AntSize.large:
-        return StylePadding(left: 24, right: 24);
-    }
-  }
-
-  Color? get buttonBackgroundColor {
-    Color? result = Colors.transparent;
-    final Color? tint = effectiveColor;
-
-    if (button.type == AntButtonType.primary) {
-      result = tint ?? _theme.colorPrimary;
-    }
-    if (button.variant == AntButtonVariant.solid) {
-      result = tint ?? _theme.colorPrimary;
-    }
-    if (button.variant == AntButtonVariant.filled) {
-      result = tint ?? _theme.colorPrimary;
-    }
-    return result;
-  }
-
-  Color? get buttonBorderColor {
-    if (button.variant == AntButtonVariant.outlined || button.type == null) {
-      return effectiveColor ?? _theme.colorBorder;
-    }
-    return null;
-  }
-
-  @override
-  Style? get style {
-    Color backgroundColor() {
-      final Color finalColor = buttonBackgroundColor ?? Colors.white;
-      if (button.variant == AntButtonVariant.filled) {
-        return finalColor.withAlpha((255.0 * 0.08).round());
-      }
-      return finalColor;
-    }
-
-    return Style(
-      color: buttonTextColor ?? Colors.black,
-      backgroundColor: backgroundColor(),
-      padding: padding,
-      borderColor: buttonBorderColor,
-      borderRadius:
-          button.shape == AntButtonShape.circle ? 180 : _theme.borderRadius,
-    );
-  }
-
-  @override
-  Style? get hovered {
-    Color? backgroundColor() {
-      if ([
-            AntButtonVariant.filled,
-            AntButtonVariant.outlined,
-            AntButtonVariant.text,
-          ].contains(button.variant) ||
-          button.type == AntButtonType.text) {
-        return Colors.white;
-      }
-      return buttonBackgroundColor;
-    }
-
-    return Style(backgroundColor: backgroundColor());
-  }
-
-  @override
-  Style? get pressed {
-    Color? backgroundColor() {
-      if ([
-        AntButtonVariant.filled,
-        AntButtonVariant.outlined,
-        AntButtonVariant.text,
-      ].contains(button.variant)) {
-        return Colors.white.withAlpha((255.0 * 0.1).round());
-      }
-      return buttonBackgroundColor;
-    }
-
-    return Style(backgroundColor: backgroundColor());
   }
 }

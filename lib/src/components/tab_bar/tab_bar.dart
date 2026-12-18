@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
+import '../base/widget_states.dart';
 
 /// @component AntTabBar
 class AntTabBar extends StatefulWidget {
@@ -73,7 +74,7 @@ class AntTabBar extends StatefulWidget {
   State<StatefulWidget> createState() => AntTabBarState();
 }
 
-class AntTabBarState extends State<AntTabBar> with MaterialStateMixin {
+class AntTabBarState extends State<AntTabBar> with AntWidgetStateMixin {
   int _generation = 0;
   final Set<AntTabBarItemState> _items = <AntTabBarItemState>{};
   String? _currentActiveKey;
@@ -156,13 +157,20 @@ class AntTabBarState extends State<AntTabBar> with MaterialStateMixin {
       generation: _generation,
       child: Container(
         decoration: widget.decoration ?? resolvedStyle?.decoration,
-        child: BottomAppBar(
-          color: Colors.transparent,
-          height: widget.height ?? 54,
-          padding: widget.padding ?? resolvedStyle?.computedPadding,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: widget.children ?? const [],
+        child: SafeArea(
+          top: false,
+          child: SizedBox(
+            height: widget.height ?? 54,
+            child: Padding(
+              padding:
+                  widget.padding ??
+                  resolvedStyle?.computedPadding ??
+                  EdgeInsets.zero,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: widget.children ?? const [],
+              ),
+            ),
           ),
         ),
       ),

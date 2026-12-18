@@ -54,6 +54,12 @@
 - [x] Toast 轻提示
 - [x] VerificationCodeInput 验证码输入框
 
+## 环境要求
+
+- Flutter >= 3.50.0
+
+本组件库只依赖 `package:flutter/widgets.dart`，不依赖 Material / Cupertino。
+
 ## 直接使用
 
 ```dart
@@ -71,7 +77,7 @@ class MyApp extends StatelessWidget {
     return AntApp(
       title: 'Flutter Demo',
       theme: AntThemeData(
-        // colorPrimary: material.Colors.amber,
+        // colorPrimary: AntColors.gold,
       ),
       routes: {
       },
@@ -83,7 +89,7 @@ class MyApp extends StatelessWidget {
 
 ## 使用Getx
 
-1. 直接使用Getx
+1. 直接使用Getx（`GetMaterialApp` 的 Material 主题需自行配置）
 
 ```dart
 
@@ -93,7 +99,6 @@ AntTheme
 data: antThemeData,
 child: GetMaterialApp(
 title: 'TrionesDev',
-theme: antThemeData.toMaterialThemeData(),
 getPages: Routes.routes,
 home: const HomePage(),
 onInit: () {

@@ -1,7 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../../trionesdev_antd_mobile.dart';
 import '../theme/theme.dart';
+import '../base/overlay.dart';
+import '../base/palette.dart';
+import '../base/widget_states.dart';
 
 class AntActionSheetItemStruct {
   AntActionSheetItemStruct({
@@ -60,11 +63,11 @@ class AntActionSheet {
     Widget? cancel,
     StateStyle? itemStyle,
   }) {
-    showModalBottomSheet(
+    showAntBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      shape: RoundedRectangleBorder(),
+      backgroundColor: AntPalette.transparent,
+      borderRadius: BorderRadius.zero,
       builder: (context) {
         return AntActionSheetView(
           title: title,
@@ -129,7 +132,7 @@ class AntActionSheetView extends StatefulWidget {
 }
 
 class _AntActionSheetViewState extends State<AntActionSheetView>
-    with MaterialStateMixin {
+    with AntWidgetStateMixin {
   @override
   void dispose() {
     super.dispose();
@@ -177,10 +180,10 @@ class _AntActionSheetViewState extends State<AntActionSheetView>
                   if (widget.title != null || widget.titleText != null)
                     Container(
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: AntPalette.white,
                         border: Border(
                           bottom: BorderSide(
-                            color: Colors.grey.shade300,
+                            color: AntPalette.grey300,
                             width: 1,
                           ),
                         ),
@@ -222,7 +225,7 @@ class _AntActionSheetViewStyle extends StateStyle {
   Style get style {
     AntThemeData theme = AntTheme.of(context);
     return Style(
-      backgroundColor: Colors.white70,
+      backgroundColor: AntPalette.white70,
       borderTopLeftRadius: theme.borderRadius,
       borderTopRightRadius: theme.borderRadius,
     );
@@ -251,7 +254,7 @@ class ActionItem extends StatefulWidget {
   State<StatefulWidget> createState() => _ActionItemState();
 }
 
-class _ActionItemState extends State<ActionItem> with MaterialStateMixin {
+class _ActionItemState extends State<ActionItem> with AntWidgetStateMixin {
   @override
   Widget build(BuildContext context) {
     StateStyle stateStyle = _AntActionItemStyle(
@@ -303,11 +306,11 @@ class _AntActionItemStyle extends StateStyle {
   @override
   Style get style => Style(
     padding: StylePadding.all(12),
-    backgroundColor: Colors.white,
+    backgroundColor: AntPalette.white,
     borderBottom:
         actionItem.splitLine == true
             ? StyleBorder(
-              color: Colors.grey.shade300,
+              color: AntPalette.grey300,
               width: 1,
               style: BorderStyle.solid,
             )
@@ -315,5 +318,5 @@ class _AntActionItemStyle extends StateStyle {
   );
 
   @override
-  Style get hovered => Style(backgroundColor: Colors.white70);
+  Style get hovered => Style(backgroundColor: AntPalette.white70);
 }

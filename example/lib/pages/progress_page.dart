@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 
 import '../demo_block.dart';
@@ -104,14 +104,14 @@ class _ProgressPageState extends State<ProgressPage> {
                     percentPositionType: AntPercentPositionType.inner,
                     height: 20,
                     percentPositionAlign: AntPercentPositionAlign.start,
-                    strokeColor: Colors.green,
+                    strokeColor: AntColors.green,
                   ),
                   AntProgress(
                     percent: 60,
                     percentPositionType: AntPercentPositionType.inner,
                     height: 20,
                     percentPositionAlign: AntPercentPositionAlign.end,
-                    strokeColor: Colors.black87,
+                    strokeColor: Color(0xDD000000),
                   ),
                   AntProgress(
                     percent: 100,

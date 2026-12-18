@@ -1,9 +1,10 @@
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 
 import '../constants.dart';
+import '../base/palette.dart';
 
 // 以Field作为基础，所有的属性和操作都在FieldState内部进行处理。
 
@@ -725,12 +726,12 @@ class InternalFormItemState<T> extends State<InternalFormItem<T?>> {
         fieldLabelChildren.add(
           const SizedBox(
             width: 0,
-            child: Text("*", style: TextStyle(color: Colors.red)),
+            child: Text("*", style: TextStyle(color: AntPalette.red)),
           ),
         );
       } else {
         fieldLabelChildren.add(
-          const Text("*", style: TextStyle(color: Colors.red)),
+          const Text("*", style: TextStyle(color: AntPalette.red)),
         );
       }
     }
@@ -852,7 +853,7 @@ class InternalFormItemState<T> extends State<InternalFormItem<T?>> {
         filedInputChildren.add(
           Text(
             fieldState.errorText ?? "",
-            style: const TextStyle(fontSize: 12, color: Colors.red),
+            style: const TextStyle(fontSize: 12, color: AntPalette.red),
           ),
         );
       }

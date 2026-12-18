@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
+import '../base/widget_states.dart';
 
 class AntCollapse extends StatefulWidget {
   const AntCollapse(
@@ -153,7 +154,7 @@ class AntCollapsePanel extends StatefulWidget {
 }
 
 class AntCollapsePanelState extends State<AntCollapsePanel>
-    with MaterialStateMixin {
+    with AntWidgetStateMixin {
   bool _open = false;
 
   bool get open {
@@ -169,23 +170,28 @@ class AntCollapsePanelState extends State<AntCollapsePanel>
     return widget.arrowIcon?.call(open) ??
         (open
             ? Icon(
-                Icons.keyboard_arrow_up_sharp,
+                AntIcons.upOutline,
+                size: 16,
                 color: themeData.colorBorder,
               )
-            : Icon(Icons.keyboard_arrow_down_sharp,
+            : Icon(AntIcons.downOutline,
+                size: 16,
                 color: themeData.colorBorder));
   }
 
+  /// dispose 时元素已停用，不能再向上查找，需提前记下
+  AntCollapseState? _parent;
+
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _parent = AntCollapse.maybeOf(context);
   }
 
   @override
   void dispose() {
+    _parent?._unregister(this);
     super.dispose();
-    AntCollapseState? collapseState = AntCollapse.maybeOf(context);
-    collapseState?._unregister(this);
   }
 
   @override

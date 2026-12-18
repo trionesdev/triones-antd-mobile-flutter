@@ -1,8 +1,10 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+
+part 'back_gesture.dart';
 
 class AntPageRoute<T> extends PageRoute<T> with AntRouteTransitionMixin<T> {
-  /// Construct a MaterialPageRoute whose contents are defined by [builder].
+  /// Construct a page route whose contents are defined by [builder].
   AntPageRoute({
     required this.builder,
     super.settings,
@@ -36,53 +38,7 @@ mixin AntRouteTransitionMixin<T> on PageRoute<T> {
   Widget buildContent(BuildContext context);
 
   @override
-  Duration get transitionDuration =>
-      _getPageTransitionBuilder(navigator!.context)?.transitionDuration ??
-      const Duration(microseconds: 300);
-
-  @override
-  Duration get reverseTransitionDuration =>
-      _getPageTransitionBuilder(
-        navigator!.context,
-      )?.reverseTransitionDuration ??
-      const Duration(microseconds: 300);
-
-  PageTransitionsBuilder? _getPageTransitionBuilder(BuildContext context) {
-    final TargetPlatform platform = Theme.of(context).platform;
-    final PageTransitionsTheme pageTransitionsTheme =
-        Theme.of(context).pageTransitionsTheme;
-    return pageTransitionsTheme.builders[platform] ??
-        switch (platform) {
-          TargetPlatform.iOS ||
-          TargetPlatform.macOS => const CupertinoPageTransitionsBuilder(),
-          TargetPlatform.android ||
-          TargetPlatform.fuchsia ||
-          TargetPlatform.windows ||
-          TargetPlatform.linux => const ZoomPageTransitionsBuilder(),
-        };
-  }
-
-  // The transitionDuration is used to create the AnimationController which is only
-  // built once, so when page transition builder is updated and transitionDuration
-  // has a new value, the AnimationController cannot be updated automatically. So we
-  // manually update its duration here.
-  // TODO(quncCccccc): Clean up this override method when controller can be updated as the transitionDuration is changed.
-  @override
-  TickerFuture didPush() {
-    controller?.duration = transitionDuration;
-    return super.didPush();
-  }
-
-  // The reverseTransitionDuration is used to create the AnimationController
-  // which is only built once, so when page transition builder is updated and
-  // reverseTransitionDuration has a new value, the AnimationController cannot
-  // be updated automatically. So we manually update its reverseDuration here.
-  // TODO(quncCccccc): Clean up this override method when controller can beupdated as the reverseTransitionDuration is changed.
-  @override
-  bool didPop(T? result) {
-    controller?.reverseDuration = reverseTransitionDuration;
-    return super.didPop(result);
-  }
+  Duration get transitionDuration => const Duration(milliseconds: 300);
 
   @override
   Color? get barrierColor => null;
@@ -91,54 +47,13 @@ mixin AntRouteTransitionMixin<T> on PageRoute<T> {
   String? get barrierLabel => null;
 
   @override
-  DelegatedTransitionBuilder? get delegatedTransition => _delegatedTransition;
-
-  static Widget? _delegatedTransition(
-    BuildContext context,
-    Animation<double> animation,
-    Animation<double> secondaryAnimation,
-    bool allowSnapshotting,
-    Widget? child,
-  ) {
-    final PageTransitionsTheme theme = Theme.of(context).pageTransitionsTheme;
-    final TargetPlatform platform = Theme.of(context).platform;
-    final DelegatedTransitionBuilder? themeDelegatedTransition = theme
-        .delegatedTransition(platform);
-    return themeDelegatedTransition != null
-        ? themeDelegatedTransition(
-          context,
-          animation,
-          secondaryAnimation,
-          allowSnapshotting,
-          child,
-        )
-        : null;
-  }
-
-  @override
   bool canTransitionTo(TransitionRoute<dynamic> nextRoute) {
-    // Don't perform outgoing animation if the next route is a fullscreen dialog,
-    // or there is no matching transition to use.
-    // Don't perform outgoing animation if the next route is a fullscreen dialog.
-    final bool nextRouteIsNotFullscreen =
-        (nextRoute is! PageRoute<T>) || !nextRoute.fullscreenDialog;
-
-    // If the next route has a delegated transition, then this route is able to
-    // use that delegated transition to smoothly sync with the next route's
-    // transition.
-    final bool nextRouteHasDelegatedTransition =
-        nextRoute is ModalRoute<T> && nextRoute.delegatedTransition != null;
-
-    // Otherwise if the next route has the same route transition mixin as this
-    // one, then this route will already be synced with its transition.
-    return nextRouteIsNotFullscreen &&
-        ((nextRoute is MaterialRouteTransitionMixin) ||
-            nextRouteHasDelegatedTransition);
+    // 下一页是全屏弹窗或非 Ant 页面时，当前页保持不动。
+    return nextRoute is AntRouteTransitionMixin && !nextRoute.fullscreenDialog;
   }
 
   @override
   bool canTransitionFrom(TransitionRoute<dynamic> previousRoute) {
-    // Suppress previous route from transitioning if this is a fullscreenDialog route.
     return previousRoute is PageRoute && !fullscreenDialog;
   }
 
@@ -148,11 +63,10 @@ mixin AntRouteTransitionMixin<T> on PageRoute<T> {
     Animation<double> animation,
     Animation<double> secondaryAnimation,
   ) {
-    final Widget result = buildContent(context);
     return Semantics(
       scopesRoute: true,
       explicitChildNodes: true,
-      child: result,
+      child: buildContent(context),
     );
   }
 
@@ -163,39 +77,57 @@ mixin AntRouteTransitionMixin<T> on PageRoute<T> {
     Animation<double> secondaryAnimation,
     Widget child,
   ) {
-    final PageTransitionsTheme theme = Theme.of(context).pageTransitionsTheme;
-    return theme.buildTransitions<T>(
-      this,
-      context,
-      animation,
-      secondaryAnimation,
-      child,
+    final bool cupertinoStyle =
+        defaultTargetPlatform == TargetPlatform.iOS ||
+        defaultTargetPlatform == TargetPlatform.macOS;
+    // 手势拖动时需要线性跟手
+    final bool linear = popGestureInProgress;
+    Animation<double> curved(Animation<double> parent) =>
+        linear
+            ? parent
+            : parent.drive(CurveTween(curve: Curves.easeInOutCubic));
+    final TextDirection textDirection = Directionality.of(context);
+
+    if (fullscreenDialog) {
+      return SlideTransition(
+        position: curved(
+          animation,
+        ).drive(Tween(begin: const Offset(0, 1), end: Offset.zero)),
+        child: child,
+      );
+    }
+
+    if (cupertinoStyle) {
+      return SlideTransition(
+        position: curved(
+          secondaryAnimation,
+        ).drive(Tween(begin: Offset.zero, end: const Offset(-1 / 3, 0))),
+        textDirection: textDirection,
+        transformHitTests: false,
+        child: SlideTransition(
+          position: curved(
+            animation,
+          ).drive(Tween(begin: const Offset(1, 0), end: Offset.zero)),
+          textDirection: textDirection,
+          child: _AntBackGesture<T>(route: this, child: child),
+        ),
+      );
+    }
+
+    return FadeTransition(
+      opacity: curved(animation),
+      child: SlideTransition(
+        position: curved(
+          animation,
+        ).drive(Tween(begin: const Offset(0, 0.06), end: Offset.zero)),
+        child: child,
+      ),
     );
   }
 }
 
-/// A page that creates a material style [PageRoute].
-///
-/// {@macro flutter.material.materialRouteTransitionMixin}
-///
-/// By default, when the created route is replaced by another, the previous
-/// route remains in memory. To free all the resources when this is not
-/// necessary, set [maintainState] to false.
-///
-/// The `fullscreenDialog` property specifies whether the created route is a
-/// fullscreen modal dialog. On iOS, those routes animate from the bottom to the
-/// top rather than horizontally.
-///
-/// The type `T` specifies the return type of the route which can be supplied as
-/// the route is popped from the stack via [Navigator.transitionDelegate] by
-/// providing the optional `result` argument to the
-/// [RouteTransitionRecord.markForPop] in the [TransitionDelegate.resolve].
-///
-/// See also:
-///
-///  * [MaterialPageRoute], which is the [PageRoute] version of this class
 class AntPage<T> extends Page<T> {
-  /// Creates a material page.
+  /// Creates an Ant page.
   const AntPage({
     required this.child,
     this.maintainState = true,
@@ -223,27 +155,25 @@ class AntPage<T> extends Page<T> {
 
   @override
   Route<T> createRoute(BuildContext context) {
-    return _PageBasedMaterialPageRoute<T>(
+    return _PageBasedAntPageRoute<T>(
       page: this,
       allowSnapshotting: allowSnapshotting,
     );
   }
 }
 
-// A page-based version of MaterialPageRoute.
+// A page-based version of AntPageRoute.
 //
 // This route uses the builder from the page to build its content. This ensures
 // the content is up to date after page updates.
-class _PageBasedMaterialPageRoute<T> extends PageRoute<T>
-    with MaterialRouteTransitionMixin<T> {
-  _PageBasedMaterialPageRoute({
-    required AntPage<T> page,
-    super.allowSnapshotting,
-  }) : super(settings: page) {
+class _PageBasedAntPageRoute<T> extends PageRoute<T>
+    with AntRouteTransitionMixin<T> {
+  _PageBasedAntPageRoute({required AntPage<T> page, super.allowSnapshotting})
+    : super(settings: page) {
     assert(opaque);
   }
 
-  MaterialPage<T> get _page => settings as MaterialPage<T>;
+  AntPage<T> get _page => settings as AntPage<T>;
 
   @override
   Widget buildContent(BuildContext context) {

@@ -1,8 +1,10 @@
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 import 'package:trionesdev_antd_mobile/src/components/picker/picker_view_column.dart';
 import '../theme/theme.dart';
+import '../base/palette.dart';
+import '../base/widget_states.dart';
 
 class AntPickerView extends StatefulWidget {
   const AntPickerView({super.key,
@@ -24,7 +26,7 @@ class AntPickerView extends StatefulWidget {
   State<StatefulWidget> createState() => _AntPickerViewState();
 }
 
-class _AntPickerViewState extends State<AntPickerView> with MaterialStateMixin {
+class _AntPickerViewState extends State<AntPickerView> with AntWidgetStateMixin {
   double viewHeight = 0;
   AntPickerOption? _value = null;
   List<AntPickerOption>? _options;
@@ -69,7 +71,7 @@ class _AntPickerViewState extends State<AntPickerView> with MaterialStateMixin {
           padding: EdgeInsets.symmetric(horizontal: 8,vertical: 4),
           decoration: BoxDecoration(
             border: Border(
-              bottom: BorderSide(color: Colors.grey, width: 0.5),
+              bottom: BorderSide(color: AntPalette.grey, width: 0.5),
             ),
           ),
           child:
@@ -154,8 +156,8 @@ class _AntPickerViewState extends State<AntPickerView> with MaterialStateMixin {
                                       begin: Alignment.topCenter,
                                       end: Alignment.bottomCenter,
                                       colors: [
-                                        Colors.white,
-                                        Colors.white.withAlpha(0)
+                                        AntPalette.white,
+                                        AntPalette.white.withAlpha(0)
                                       ])),
                             )),
                         Container(
@@ -165,12 +167,12 @@ class _AntPickerViewState extends State<AntPickerView> with MaterialStateMixin {
                               .size
                               .width,
                           decoration: BoxDecoration(
-                            // color: Colors.grey
+                            // color: AntPalette.grey
                               border: Border(
                                   top: BorderSide(
-                                      color: Colors.grey, width: 0.5),
+                                      color: AntPalette.grey, width: 0.5),
                                   bottom:
-                                  BorderSide(color: Colors.grey, width: 0.5))),
+                                  BorderSide(color: AntPalette.grey, width: 0.5))),
                         ),
                         Expanded(
                             child: Container(
@@ -183,8 +185,8 @@ class _AntPickerViewState extends State<AntPickerView> with MaterialStateMixin {
                                       begin: Alignment.bottomCenter,
                                       end: Alignment.topCenter,
                                       colors: [
-                                        Colors.white,
-                                        Colors.white.withAlpha(0)
+                                        AntPalette.white,
+                                        AntPalette.white.withAlpha(0)
                                       ])),
                             ))
                       ],

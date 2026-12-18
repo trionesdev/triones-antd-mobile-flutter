@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../../trionesdev_antd_mobile.dart';
 
@@ -87,7 +87,7 @@ class _AntBreadcrumbState extends State<AntBreadcrumb> {
   @override
   Widget build(BuildContext context) {
     if (kIsWeb) {
-      return Scrollbar(
+      return RawScrollbar(
         controller: _scrollController,
         child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,

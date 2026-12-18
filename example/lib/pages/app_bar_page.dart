@@ -1,5 +1,5 @@
 import 'package:antd_flutter_example/demo_block.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 
@@ -36,7 +36,7 @@ class _AppBarPageState extends State<AppBarPage> {
             DemoBlock(
               title: "自定义icon",
               child: AntAppBar(
-                backIcon: Icon(Icons.chevron_left_outlined),
+                backIcon: Icon(AntIcons.leftOutline),
                 title: Text("标题"),
               ),
             )

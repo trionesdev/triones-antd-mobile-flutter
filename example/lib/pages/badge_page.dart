@@ -1,5 +1,5 @@
 import 'package:antd_flutter_example/demo_block.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 
@@ -26,10 +26,10 @@ class _BadgePageState extends State<BadgePage> {
                 children: [
                   AntBadge(
                     count: 5,
-                    child: Icon(Icons.notifications),
+                    child: Icon(AntIcons.bellOutline),
                   ),
-                  AntBadge(label: Text("新"), child: Icon(Icons.notifications)),
-                  AntBadge(child: Icon(Icons.notifications)),
+                  AntBadge(label: Text("新"), child: Icon(AntIcons.bellOutline)),
+                  AntBadge(child: Icon(AntIcons.bellOutline)),
                 ],
               ),
             ),
@@ -38,7 +38,7 @@ class _BadgePageState extends State<BadgePage> {
               child: Wrap(
                 children: [
                   AntBadge(
-                      label: Text("更新啦"), child: Icon(Icons.notifications)),
+                      label: Text("更新啦"), child: Icon(AntIcons.bellOutline)),
                 ],
               ),
             ),
@@ -59,16 +59,16 @@ class _BadgePageState extends State<BadgePage> {
                 children: [
                   AntBadge(
                       alignment: Alignment.bottomLeft,
-                      child: Icon(Icons.notifications)),
+                      child: Icon(AntIcons.bellOutline)),
                   AntBadge(
                       alignment: Alignment.topLeft,
-                      child: Icon(Icons.notifications)),
+                      child: Icon(AntIcons.bellOutline)),
                   AntBadge(
                       alignment: Alignment.topRight,
-                      child: Icon(Icons.notifications)),
+                      child: Icon(AntIcons.bellOutline)),
                   AntBadge(
                       alignment: Alignment.bottomRight,
-                      child: Icon(Icons.notifications)),
+                      child: Icon(AntIcons.bellOutline)),
                 ],
               ),
             )

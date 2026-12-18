@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 class WidgetUtils {
   static List<Widget> join(List<Widget> widgets, Widget separator) {

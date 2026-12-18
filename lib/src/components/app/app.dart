@@ -1,33 +1,16 @@
 library;
 
-import 'package:flutter/material.dart' as material;
 import 'package:flutter/widgets.dart';
 import '../../../trionesdev_antd_mobile.dart';
+import '../base/surface.dart';
 
-enum AntThemeMode {
-  system,
-  light,
-  dark,
-}
-
-material.ThemeMode toMaterialThemeMode(AntThemeMode? value) {
-  switch (value) {
-    case AntThemeMode.light:
-      return material.ThemeMode.light;
-    case AntThemeMode.dark:
-      return material.ThemeMode.dark;
-    case AntThemeMode.system:
-    case null:
-      return material.ThemeMode.system;
-  }
-}
+enum AntThemeMode { system, light, dark }
 
 ///@component App 应用
 class AntApp extends StatelessWidget {
   const AntApp({
     super.key,
     this.navigatorKey,
-    this.scaffoldMessengerKey,
     this.home,
     Map<String, WidgetBuilder> this.routes = const <String, WidgetBuilder>{},
     this.initialRoute,
@@ -46,34 +29,27 @@ class AntApp extends StatelessWidget {
     this.highContrastTheme,
     this.highContrastDarkTheme,
     this.themeMode = AntThemeMode.system,
-    this.themeAnimationDuration = kThemeAnimationDuration,
-    this.themeAnimationCurve = Curves.linear,
     this.locale,
     this.localizationsDelegates,
     this.localeListResolutionCallback,
     this.localeResolutionCallback,
     this.supportedLocales = const <Locale>[Locale('en', 'US')],
-    this.debugShowMaterialGrid = false,
     this.showPerformanceOverlay = false,
-    this.checkerboardRasterCacheImages = false,
-    this.checkerboardOffscreenLayers = false,
     this.showSemanticsDebugger = false,
     this.debugShowCheckedModeBanner = true,
     this.shortcuts,
     this.actions,
     this.restorationScopeId,
     this.scrollBehavior,
-    this.themeAnimationStyle,
-  })  : routeInformationProvider = null,
-        routeInformationParser = null,
-        routerDelegate = null,
-        backButtonDispatcher = null,
-        routerConfig = null,
-        _usesRouter = false;
+  }) : routeInformationProvider = null,
+       routeInformationParser = null,
+       routerDelegate = null,
+       backButtonDispatcher = null,
+       routerConfig = null,
+       _usesRouter = false;
 
   const AntApp.router({
     super.key,
-    this.scaffoldMessengerKey,
     this.routeInformationProvider,
     this.routeInformationParser,
     this.routerDelegate,
@@ -89,39 +65,32 @@ class AntApp extends StatelessWidget {
     this.highContrastTheme,
     this.highContrastDarkTheme,
     this.themeMode = AntThemeMode.system,
-    this.themeAnimationDuration = kThemeAnimationDuration,
-    this.themeAnimationCurve = Curves.linear,
     this.locale,
     this.localizationsDelegates,
     this.localeListResolutionCallback,
     this.localeResolutionCallback,
     this.supportedLocales = const <Locale>[Locale('en', 'US')],
-    this.debugShowMaterialGrid = false,
     this.showPerformanceOverlay = false,
-    this.checkerboardRasterCacheImages = false,
-    this.checkerboardOffscreenLayers = false,
     this.showSemanticsDebugger = false,
     this.debugShowCheckedModeBanner = true,
     this.shortcuts,
     this.actions,
     this.restorationScopeId,
     this.scrollBehavior,
-    this.themeAnimationStyle,
-  })  : assert(routerDelegate != null || routerConfig != null),
-        navigatorObservers = null,
-        navigatorKey = null,
-        onGenerateRoute = null,
-        home = null,
-        onGenerateInitialRoutes = null,
-        onUnknownRoute = null,
-        routes = null,
-        initialRoute = null,
-        _usesRouter = true;
+  }) : assert(routerDelegate != null || routerConfig != null),
+       navigatorObservers = null,
+       navigatorKey = null,
+       onGenerateRoute = null,
+       home = null,
+       onGenerateInitialRoutes = null,
+       onUnknownRoute = null,
+       routes = null,
+       initialRoute = null,
+       _usesRouter = true;
 
   final bool _usesRouter;
 
   final GlobalKey<NavigatorState>? navigatorKey;
-  final GlobalKey<AntScaffoldMessengerState>? scaffoldMessengerKey;
   final Widget? home;
   final Map<String, WidgetBuilder>? routes;
   final String? initialRoute;
@@ -129,7 +98,7 @@ class AntApp extends StatelessWidget {
   final InitialRouteListFactory? onGenerateInitialRoutes;
   final RouteFactory? onUnknownRoute;
   final NotificationListenerCallback<NavigationNotification>?
-      onNavigationNotification;
+  onNavigationNotification;
   final List<NavigatorObserver>? navigatorObservers;
   final RouteInformationProvider? routeInformationProvider;
   final RouteInformationParser<Object>? routeInformationParser;
@@ -144,8 +113,6 @@ class AntApp extends StatelessWidget {
   final AntThemeData? highContrastTheme;
   final AntThemeData? highContrastDarkTheme;
   final AntThemeMode? themeMode;
-  final Duration? themeAnimationDuration;
-  final Curve? themeAnimationCurve;
   final Color? color;
   final Locale? locale;
   final Iterable<LocalizationsDelegate<dynamic>>? localizationsDelegates;
@@ -153,93 +120,88 @@ class AntApp extends StatelessWidget {
   final LocaleResolutionCallback? localeResolutionCallback;
   final Iterable<Locale> supportedLocales;
   final bool showPerformanceOverlay;
-  final bool checkerboardRasterCacheImages;
-  final bool checkerboardOffscreenLayers;
   final bool showSemanticsDebugger;
   final bool debugShowCheckedModeBanner;
   final Map<ShortcutActivator, Intent>? shortcuts;
   final Map<Type, Action<Intent>>? actions;
   final String? restorationScopeId;
   final ScrollBehavior? scrollBehavior;
-  final bool debugShowMaterialGrid;
-  final AnimationStyle? themeAnimationStyle;
-
-  GlobalKey<material.ScaffoldMessengerState>? get _materialScaffoldMessengerKey {
-    final key = scaffoldMessengerKey;
-    if (key == null) {
-      return null;
-    }
-    return key as GlobalKey<material.ScaffoldMessengerState>;
-  }
 
   AntThemeData _resolveAntTheme(BuildContext context) {
-    final brightness = material.Theme.of(context).brightness;
-    if (brightness == Brightness.dark) {
-      return darkTheme ?? theme ?? AntThemeData.fallback();
-    }
-    return theme ?? AntThemeData.fallback();
+    final bool dark = switch (themeMode ?? AntThemeMode.system) {
+      AntThemeMode.light => false,
+      AntThemeMode.dark => true,
+      AntThemeMode.system =>
+        MediaQuery.platformBrightnessOf(context) == Brightness.dark,
+    };
+    final bool highContrast = MediaQuery.highContrastOf(context);
+    final AntThemeData? resolved =
+        dark
+            ? (highContrast ? highContrastDarkTheme : null) ??
+                darkTheme ??
+                theme
+            : (highContrast ? highContrastTheme : null) ?? theme;
+    return resolved ?? AntThemeData.fallback();
   }
 
   Widget _buildAppChild(BuildContext context, Widget? child) {
-    final Widget content =
-        builder?.call(context, child) ?? child ?? const SizedBox.shrink();
-    return AntTheme(
-      data: _resolveAntTheme(context),
-      child: content,
+    final AntThemeData antTheme = _resolveAntTheme(context);
+    return _HeroScope(
+      theme: antTheme,
+      child: DefaultSelectionStyle(
+        cursorColor: antTheme.colorPrimary,
+        selectionColor: antTheme.colorPrimary.withValues(alpha: 0.3),
+        child: AntSurface(
+          // Builder 保证 builder 回调能拿到 AntTheme
+          child: Builder(
+            builder:
+                (context) =>
+                    builder?.call(context, child) ??
+                    child ??
+                    const SizedBox.shrink(),
+          ),
+        ),
+      ),
     );
   }
 
+  Color get _color => color ?? (theme ?? AntThemeData.fallback()).colorPrimary;
+
   @override
   Widget build(BuildContext context) {
-    final material.ThemeMode materialThemeMode = toMaterialThemeMode(themeMode);
-    final Duration animationDuration =
-        themeAnimationDuration ?? kThemeAnimationDuration;
-    final Curve animationCurve = themeAnimationCurve ?? Curves.linear;
-
     if (_usesRouter) {
-      return material.MaterialApp.router(
-        scaffoldMessengerKey: _materialScaffoldMessengerKey,
+      return WidgetsApp.router(
         routeInformationProvider: routeInformationProvider,
         routeInformationParser: routeInformationParser,
         routerDelegate: routerDelegate,
         routerConfig: routerConfig,
         backButtonDispatcher: backButtonDispatcher,
         builder: _buildAppChild,
-        title: title,
+        title: title ?? '',
         onGenerateTitle: onGenerateTitle,
         onNavigationNotification: onNavigationNotification,
-        color: color,
-        theme: theme?.toMaterialThemeData(),
-        darkTheme: darkTheme?.toMaterialThemeData(),
-        highContrastTheme: highContrastTheme?.toMaterialThemeData(),
-        highContrastDarkTheme: highContrastDarkTheme?.toMaterialThemeData(),
-        themeMode: materialThemeMode,
-        themeAnimationDuration: animationDuration,
-        themeAnimationCurve: animationCurve,
+        color: _color,
         locale: locale,
         localizationsDelegates: localizationsDelegates,
         localeListResolutionCallback: localeListResolutionCallback,
         localeResolutionCallback: localeResolutionCallback,
         supportedLocales: supportedLocales,
-        debugShowMaterialGrid: debugShowMaterialGrid,
         showPerformanceOverlay: showPerformanceOverlay,
-        checkerboardRasterCacheImages: checkerboardRasterCacheImages,
-        checkerboardOffscreenLayers: checkerboardOffscreenLayers,
         showSemanticsDebugger: showSemanticsDebugger,
         debugShowCheckedModeBanner: debugShowCheckedModeBanner,
         shortcuts: shortcuts,
         actions: actions,
         restorationScopeId: restorationScopeId,
-        scrollBehavior: scrollBehavior,
-        themeAnimationStyle: themeAnimationStyle,
-      );
+      ).withScrollBehavior(scrollBehavior);
     }
 
-    return material.MaterialApp(
+    return WidgetsApp(
       navigatorKey: navigatorKey,
-      scaffoldMessengerKey: _materialScaffoldMessengerKey,
       home: home,
       routes: routes ?? const <String, WidgetBuilder>{},
+      pageRouteBuilder:
+          <T>(RouteSettings settings, WidgetBuilder builder) =>
+              AntPageRoute<T>(settings: settings, builder: builder),
       initialRoute: initialRoute,
       onGenerateRoute: onGenerateRoute,
       onGenerateInitialRoutes: onGenerateInitialRoutes,
@@ -249,30 +211,54 @@ class AntApp extends StatelessWidget {
       builder: _buildAppChild,
       title: title ?? '',
       onGenerateTitle: onGenerateTitle,
-      color: color,
-      theme: theme?.toMaterialThemeData(),
-      darkTheme: darkTheme?.toMaterialThemeData(),
-      highContrastTheme: highContrastTheme?.toMaterialThemeData(),
-      highContrastDarkTheme: highContrastDarkTheme?.toMaterialThemeData(),
-      themeMode: materialThemeMode,
-      themeAnimationDuration: animationDuration,
-      themeAnimationCurve: animationCurve,
+      color: _color,
       locale: locale,
       localizationsDelegates: localizationsDelegates,
       localeListResolutionCallback: localeListResolutionCallback,
       localeResolutionCallback: localeResolutionCallback,
       supportedLocales: supportedLocales,
-      debugShowMaterialGrid: debugShowMaterialGrid,
       showPerformanceOverlay: showPerformanceOverlay,
-      checkerboardRasterCacheImages: checkerboardRasterCacheImages,
-      checkerboardOffscreenLayers: checkerboardOffscreenLayers,
       showSemanticsDebugger: showSemanticsDebugger,
       debugShowCheckedModeBanner: debugShowCheckedModeBanner,
       shortcuts: shortcuts,
       actions: actions,
       restorationScopeId: restorationScopeId,
-      scrollBehavior: scrollBehavior,
-      themeAnimationStyle: themeAnimationStyle,
+    ).withScrollBehavior(scrollBehavior);
+  }
+}
+
+extension on Widget {
+  Widget withScrollBehavior(ScrollBehavior? behavior) =>
+      behavior == null
+          ? this
+          : ScrollConfiguration(behavior: behavior, child: this);
+}
+
+/// 提供 [AntTheme]，并为 Navigator 开启 Hero 动画。
+class _HeroScope extends StatefulWidget {
+  const _HeroScope({required this.theme, required this.child});
+
+  final AntThemeData theme;
+  final Widget child;
+
+  @override
+  State<_HeroScope> createState() => _HeroScopeState();
+}
+
+class _HeroScopeState extends State<_HeroScope> {
+  final HeroController _controller = HeroController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return HeroControllerScope(
+      controller: _controller,
+      child: AntTheme(data: widget.theme, child: widget.child),
     );
   }
 }

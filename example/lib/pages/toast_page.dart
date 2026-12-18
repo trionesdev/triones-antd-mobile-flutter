@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/trionesdev_antd_mobile.dart';
 
@@ -41,7 +41,7 @@ class _ToastPageState extends State<ToastPage> {
                   onPressed: () {
                     showAntToast(
                         context: context,
-                        icon: Icon(Icons.check),
+                        icon: Icon(AntIcons.checkOutline),
                         content: Text("操作成功"));
                   },
                 ),
@@ -50,7 +50,7 @@ class _ToastPageState extends State<ToastPage> {
                   onPressed: () {
                     showAntToast(
                         context: context,
-                        icon: Icon(Icons.close),
+                        icon: Icon(AntIcons.closeOutline),
                         content: Text("操作失败"));
                   },
                 )

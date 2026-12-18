@@ -1,7 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trionesdev_antd_mobile/src/components/constants.dart';
 
 import '../../../trionesdev_antd_mobile.dart';
+import '../base/palette.dart';
+import '../base/widget_states.dart';
 
 enum AntAvatarShape { circle, square }
 
@@ -42,7 +44,7 @@ class AntAvatar extends StatefulWidget {
   State<StatefulWidget> createState() => _AvatarState();
 }
 
-class _AvatarState extends State<AntAvatar> with MaterialStateMixin {
+class _AvatarState extends State<AntAvatar> with AntWidgetStateMixin {
   double? get height {
     if (widget.diameter != null) {
       return widget.diameter;
@@ -128,7 +130,7 @@ class _AvatarStyle extends StateStyle {
   Style get style {
     AntThemeData theme = AntTheme.of(context);
     return Style(
-      backgroundColor: Colors.grey,
+      backgroundColor: AntPalette.grey,
       borderRadius: theme.borderRadius,
     );
   }

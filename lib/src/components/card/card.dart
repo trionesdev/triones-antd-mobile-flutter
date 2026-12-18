@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../../trionesdev_antd_mobile.dart';
+import '../base/palette.dart';
+import '../base/widget_states.dart';
 
 class AntCardStyles {
   StateStyle? header;
@@ -88,7 +90,7 @@ class AntCard extends StatefulWidget {
   State<StatefulWidget> createState() => _AntCardState();
 }
 
-class _AntCardState extends State<AntCard> with MaterialStateMixin {
+class _AntCardState extends State<AntCard> with AntWidgetStateMixin {
   @override
   Widget build(BuildContext context) {
     StateStyle stateStyle = _AntCardStyle();
@@ -194,7 +196,7 @@ class _AntCardBodyStyle extends StateStyle {
   Style get style {
     AntThemeData themeData = AntTheme.of(context);
     return Style(
-      backgroundColor: Colors.white,
+      backgroundColor: AntPalette.white,
       padding: StylePadding.symmetric(horizontal: 8, vertical: 8),
     );
   }
